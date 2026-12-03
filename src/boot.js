@@ -131,7 +131,7 @@ $('continue-chapter5').addEventListener('click',()=>{const badShown=chapter5Acti
 $('continue-chapter4').addEventListener('click',()=>{$('ending-card').style.display='none';c4Start();$('game-wrap').focus({preventScroll:true});});
 $('continue-chapter2').addEventListener('click',()=>{if(state!=='playing'||stage!=='ending')return;$('ending-card').style.display='none';stage='ch1ToBus';controlled='sergey';setObjective('Идите к автобусу и возвращайтесь домой');showToast('Пора домой. Автобус ждёт на остановке.',3);updateHint();$('game-wrap').focus({preventScroll:true});});
 $('restart-after-ch2')?.addEventListener('click',()=>{if(!chapter2Active)return;$('chapter2-ending').style.display='none';c3Start();});
-$('inventory-toggle').addEventListener('click',()=>{if(state==='playing'&&chapter2Active)c2ToggleInventory();});$('inventory-close').addEventListener('click',()=>c2ToggleInventory(false));$('inventory-use').addEventListener('click',()=>showToast('Использование предметов появится в будущем обновлении.',2));
+$('inventory-toggle').addEventListener('click',()=>{if(state==='playing'&&chapter2Active)c2ToggleInventory();});$('inventory-close').addEventListener('click',()=>c2ToggleInventory(false));$('inventory-use').addEventListener('click',()=>showToast('Этот предмет нельзя использовать.',2));
 $('survival-restart')?.addEventListener('click',resetRunAndReload);
 document.addEventListener('keydown',keyDown,{passive:false});document.addEventListener('keyup',keyUp);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in keys)keys[k]=false;}});
