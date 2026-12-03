@@ -1,0 +1,17 @@
+# Runs the game's tests on every push and pull request.
+# No npm packages are needed: the static tests use plain Node, the browser tests use the Chrome
+# that GitHub's Ubuntu runners already have.
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Static tests (syntax, files, dialogues)
+        run: node tests/run.js
+      - name: Browser tests (textures, chapters, hitboxes, endings)
+        run: CHROME_PATH=$(which google-chrome || which chromium) node tests/run-browser.js

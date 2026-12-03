@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Стриптизер Никита — Главы 1–5</title>
+<link rel="stylesheet" href="styles/game.css">
+</head>
+<body>
+<div id="game-wrap" tabindex="0" aria-label="Игровое поле. Используйте WASD или стрелки">
+<canvas id="game" width="960" height="600" aria-label="Игровое поле"></canvas>
+<div id="title-screen" class="screen">
+  <div class="panel">
+    <div class="eyebrow">Приключение · версия 1.0-pre41 · главы 1–5 и финал</div>
+    <h1><span>Стриптизер</span> <span>Никита</span></h1>
+    <p class="sub">Сергей едет в глухой кишлак. Впереди лесопосадка, Никита, лазурное озеро и много приключений.</p>
+    <button id="start" class="primary">▶ НАЧАТЬ ПОЕЗДКУ</button>
+    <button id="other-ending" class="secondary other-ending" style="display:none">ДРУГАЯ КОНЦОВКА</button>
+    <button id="final-chapter" class="secondary other-ending final-chapter" style="display:none">★ ФИНАЛЬНАЯ ГЛАВА</button>
+    <a id="old-project" class="secondary other-ending old-project" href="https://coolkoshar1k.github.io/world-of-gays/" target="_blank" rel="noopener">★ СТАРЫЙ ПРОЕКТ</a>
+    <div class="menu-grid">
+      <button id="sound-toggle-title" class="secondary">♪ ЗВУК</button>
+      <button id="texture-toggle-title" class="secondary">▦ ТЕКСТУРЫ</button>
+      <button id="open-editor-title" class="secondary">✎ ДИАЛОГИ</button>
+      <button id="open-chapter-gate" class="secondary">🔒 ГЛАВЫ</button>
+    </div>
+    <div id="player-code" class="player-code" style="display:none"></div>
+    <details class="controls-box">
+      <summary>Управление</summary>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / стрелки — ходить</div>
+        <div><kbd>E</kbd> действие, взять еду и воду</div>
+        <div><kbd>Enter</kbd> следующая реплика</div>
+        <div><kbd>I</kbd> инвентарь (глава 2)</div>
+        <div><kbd>W</kbd>/<kbd>S</kbd> плыть против течения / назад</div>
+      </div>
+    </details>
+  </div>
+</div>
+<div id="chapter-gate" class="screen" style="display:none;z-index:60">
+  <div class="chapter-gate-panel">
+    <div class="eyebrow">СЛУЖЕБНЫЙ ДОСТУП</div>
+    <h2>Выбор главы</h2>
+    <p id="chapter-gate-note">Введите пароль или свой личный код, чтобы открыть выбор глав.</p>
+    <label class="chapter-gate-label" for="chapter-gate-password">Пароль</label>
+    <input id="chapter-gate-password" type="password" autocomplete="off" placeholder="Пароль или код XXXX-XXXX">
+    <button id="chapter-gate-unlock" class="primary">ПРОВЕРИТЬ ПАРОЛЬ</button>
+    <div id="chapter-gate-select-wrap" style="display:none">
+      <label class="chapter-gate-label" for="chapter-gate-select">Начать с главы</label>
+      <select id="chapter-gate-select">
+        <option value="1">Глава 1 · Начало</option>
+        <option value="2">Глава 2 · Подвал</option>
+        <option value="3">Глава 3 · Поля и дача</option>
+        <option value="4">Глава 4 · Дом Никиты</option>
+        <option value="5">Глава 5 · Шашлыки (хорошая концовка)</option>
+        <option value="5b">Глава 5 · Плохая концовка</option>
+        <option value="6">Финальная глава</option>
+      </select>
+      <button id="chapter-gate-start" class="primary">ЗАПУСТИТЬ ГЛАВУ</button>
+    </div>
+    <button id="chapter-gate-close" class="secondary">ЗАКРЫТЬ</button>
+    <div class="chapter-gate-foot">Режим разработчика. Прогресс обычного прохождения не требуется.</div>
+  </div>
+</div>
+<div id="intro-ui" class="screen" style="display:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.24));pointer-events:none">
+  <div id="intro-caption">12:40 — АВТОБУС ОТПРАВЛЯЕТСЯ</div><button id="skip" class="small-btn">ПРОПУСТИТЬ · ПЕРЕЙТИ К ИГРЕ</button>
+</div>
+<div id="hud">
+  <div id="topbar">
+    <div class="hud-card"><div id="chapter-label">ГЛАВА 1 · НАЧАЛО</div><div id="objective">Идите к лесополосе</div></div>
+    <div id="right-hud"><div class="hud-card" id="clock">18:46 · КИШЛАК</div><button id="inventory-toggle" style="display:none">ИНВЕНТАРЬ [I]</button><button id="texture-toggle-hud">ТЕКСТУРЫ</button><button id="sound-toggle-hud">ЗВУК ♫</button><button id="edit-dialogues">ДИАЛОГИ</button></div>
+  </div>
+  <div id="toast"></div>
+  <div id="chapter-card"><div class="chapter-small">ДЕРЕВЯННАЯ ТАБЛИЧКА</div><div class="chapter-big">Глава 1<br>Начало</div></div>
+  <div id="hint">WASD / стрелки — движение</div>
+  <div id="dialogue">
+    <div id="portrait-frame"><img id="portrait" alt="Портрет говорящего"></div>
+    <div id="dialogue-content"><div id="speaker">СЕРГЕЙ</div><div id="line">Реплика 1</div>
+      <div id="choices" style="display:none"></div>
+      <div id="dialogue-foot"><span id="voice-note">Enter — следующая реплика</span><button id="continue">ДАЛЕЕ ▶</button></div>
+    </div>
+  </div>
+</div>
+<div id="sound-panel" aria-label="Настройки звука">
+  <div class="sound-panel-head"><b>НАСТРОЙКИ ЗВУКА</b><button id="sound-close" type="button">×</button></div>
+  <label>Музыка <input id="music-volume" type="range" min="0" max="100" value="30"></label>
+  <label>Эффекты <input id="sfx-volume" type="range" min="0" max="100" value="42"></label>
+  <label>Звуки воды и окружения <input id="ambience-volume" type="range" min="0" max="100" value="28"></label>
+  <label class="audio-pack-label">Набор музыки (главы 2–6)
+    <select id="chapter2-audio-pack">
+      <option value="original">Мои оригинальные треки</option>
+      <option value="alternate">Альтернативный набор</option>
+    </select>
+  </label>
+  <button id="sound-mute" type="button">ВЫКЛЮЧИТЬ ЗВУК</button>
+  <div class="sound-credit">Набор можно менять в любой момент. Исходные треки остаются в папке audio.</div>
+</div>
+<div id="texture-panel" aria-label="Выбор текстур">
+  <div class="texture-panel-head"><b>ОФОРМЛЕНИЕ МИРА</b><button id="texture-close" type="button">×</button></div>
+  <p class="texture-panel-note">Стиль можно менять в любой момент. Выбор сохранится в браузере.</p>
+  <label class="texture-option">
+    <input type="radio" name="texture-theme" value="classic">
+    <span><b>Классический · 0.9</b><small>Прежние текстуры травы, воды, деревьев и декора</small></span>
+  </label>
+  <label class="texture-option">
+    <input type="radio" name="texture-theme" value="mixed">
+    <span><b>Смешанный · рекомендован</b><small>Новые покрытия и окружение, прежние деревья и кусты</small></span>
+  </label>
+  <label class="texture-option">
+    <input type="radio" name="texture-theme" value="modern">
+    <span><b>Обновлённый · 1.0</b><small>Новые текстуры Forest & Village и Town целиком</small></span>
+  </label>
+  <div class="texture-panel-foot">В главе 2 детали, для которых не было старых аналогов, останутся в новом стиле.</div>
+</div>
+<div id="editor" class="screen">
+  <div class="editor-panel">
+    <div class="editor-title"><h2>Редактор диалогов</h2><span class="eyebrow">КИШЛАК · ГЛАВА 1</span></div>
+    <p class="editor-note">Одна строка = одна реплика. Формат: <b>Имя: текст</b>. Можно указать аудиофайл: <b>Имя|audio/файл.mp3: текст</b>. Изменения сохраняются в браузере на этом устройстве.</p>
+    <div class="editor-grid">
+      <label class="editor-field">Диалог 1 · встреча Сергея и Никиты<textarea id="ed-dialogue1" spellcheck="false"></textarea></label>
+      <label class="editor-field">Отрицательный диалог · меньше 10 шапок<textarea id="ed-negative" spellcheck="false"></textarea></label>
+      <label class="editor-field">Положительный диалог · 10 шапок собрано<textarea id="ed-positive" spellcheck="false"></textarea></label>
+      <label class="editor-field">Диалог 3 · встреча с Абдугудбаем<textarea id="ed-dialogue3" spellcheck="false"></textarea></label>
+    </div>
+    <div class="editor-actions"><button id="reset-dialogues" class="cancel">СБРОСИТЬ</button><button id="close-editor" class="cancel">ЗАКРЫТЬ</button><button id="save-dialogues">СОХРАНИТЬ</button></div>
+  </div>
+</div>
+<div id="ending-card"><div class="end-panel"><div class="eyebrow">ГЛАВА 1</div><h2>Начало завершено</h2><p>Сергей дочитывает «Нигу». Пора возвращаться домой.</p><button id="continue-chapter2" class="primary">ИДТИ К АВТОБУСУ</button><button id="continue-chapter4" class="primary" style="display:none">ПРОДОЛЖИТЬ · ГЛАВА 4</button><button id="continue-chapter5" class="primary" style="display:none">ПРОДОЛЖИТЬ · ГЛАВА 5</button><button id="continue-other" class="primary" style="display:none">ДРУГАЯ КОНЦОВКА</button><button id="continue-final" class="primary" style="display:none">★ ФИНАЛЬНАЯ ГЛАВА</button><button id="restart" class="secondary">НАЧАТЬ СНАЧАЛА</button></div></div>
+<div id="chapter2-title"><div class="title-panel"><div class="title-small">ПРИБЫТИЕ ДОМОЙ</div><div class="title-big">Глава 2</div><div class="title-big" style="font-size:clamp(24px,4vw,36px)">Подвал</div><div class="title-sub">18:57 · РАЙОН СЕРГЕЯ</div></div></div>
+<div id="survival-gameover" style="display:none"><div class="end-panel"><div class="eyebrow" id="survival-chapter-label">ГЛАВА 1 · ВЫЖИВАНИЕ</div><h2>Больше не получается продолжать путь</h2><p>Запасы еды или воды закончились. В следующий раз собирайте припасы по дороге и следите за показателями.</p><button id="survival-restart" class="primary">НАЧАТЬ ЗАНОВО</button></div></div>
+<div id="chapter2-ending"><div class="end-panel"><div class="eyebrow">ГЛАВА 2 · ПОДВАЛ</div><h2>Поля</h2><p>Абдугудбай приводит Сергея на поля. Вторая глава завершена.</p><button id="restart-after-ch2" class="primary">ПРОДОЛЖИТЬ · ГЛАВА 3</button></div></div>
+<div id="inventory-panel" aria-label="Инвентарь">
+  <div class="inventory-window">
+    <div class="inventory-header"><b>ИНВЕНТАРЬ</b><button id="inventory-close" type="button">×</button></div>
+    <div id="inventory-grid" class="inventory-grid"></div>
+    <div class="inventory-details"><b id="inventory-name">Предмет не выбран</b><p id="inventory-description">Выберите ячейку, чтобы прочитать описание предмета.</p><button id="inventory-use" type="button" disabled>ИСПОЛЬЗОВАТЬ</button></div>
+    <div class="inventory-foot">I — закрыть · ESC — закрыть</div>
+  </div>
+</div>
+<div id="touch-ui">
+  <div id="stick-zone"><div id="stick-base"><div id="stick-knob"></div></div></div>
+  <div id="touch-buttons"><button id="tb-space" data-key=" " aria-label="Пробел">␣</button><button id="tb-e" data-key="e" aria-label="Действие">E</button></div>
+  <div id="touch-grill"><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="4">4</button></div>
+</div>
+<div id="rotate-hint"><div class="rotate-icon">📱</div><p>Поверните телефон горизонтально</p></div>
+</div>
+<script src="src/assets.js"></script>
+<script src="chapters/chapter1/dialogues.js"></script>
+<script src="chapters/chapter2/dialogues.js"></script>
+<script src="chapters/chapter3/dialogues.js"></script>
+<script src="chapters/chapter4/dialogues.js"></script>
+<script src="chapters/chapter5/dialogues.js"></script>
+<script src="chapters/chapter6/dialogues.js"></script>
+<script src="chapters/chapter1/easter-eggs.js"></script>
+<script src="src/core.js"></script>
+<script src="src/intro.js"></script>
+<script src="src/chapter1.js"></script>
+<script src="src/chapter2-world.js"></script>
+<script src="src/chapter2-interiors.js"></script>
+<script src="src/chapter2-quests.js"></script>
+<script src="src/chapter3.js"></script>
+<script src="src/chapter3-extra.js"></script>
+<script src="src/chapter4.js"></script>
+<script src="src/chapter4-extra.js"></script>
+<script src="src/chapter5.js"></script>
+<script src="src/chapter5-battle.js"></script>
+<script src="src/chapter5-bad.js"></script>
+<script src="src/chapter6.js"></script>
+<script src="src/mobile.js"></script>
+<script src="src/boot.js"></script>
+
+</body>
+</html>

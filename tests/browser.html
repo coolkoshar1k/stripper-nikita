@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тесты игры</title>
+<style>
+ body{font:14px/1.45 system-ui,Arial,sans-serif;margin:16px;background:#14181c;color:#e8e6df}
+ h1{font-size:18px;margin:0 0 8px} .ok{color:#7fe08a} .bad{color:#ff7a7a} .note{color:#e8c25a}
+ #game{width:480px;height:300px;border:1px solid #444;float:right;margin-left:16px}
+ li{margin:2px 0} pre{white-space:pre-wrap;font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+<iframe id="game" title="game under test"></iframe>
+<h1>Тесты игры <span id="status">— выполняются…</span></h1>
+<p>Открывать через тестовый сервер: <code>node tools/serve.js</code> → <code>http://localhost:8765/tests/browser.html</code>,
+или из командной строки: <code>node tests/run-browser.js</code>. Пройденные концовки и сохранения в браузере тесты не меняют.</p>
+<ul id="results"></ul>
+<pre id="report"></pre>
+<script src="browser.js"></script>
+</body>
+</html>

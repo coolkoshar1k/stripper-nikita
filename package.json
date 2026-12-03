@@ -1,0 +1,11 @@
+{
+  "name": "pgsn-game",
+  "private": true,
+  "description": "Браузерная пиксельная игра на чистом HTML/CSS/JS. Зависимостей нет: npm install не нужен.",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node tests/run.js",
+    "test:browser": "node tests/run-browser.js",
+    "test:all": "node tests/run.js && node tests/run-browser.js"
+  }
+}

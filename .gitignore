@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local Claude Code workspace: screenshots, source images, local settings
+.claude/
+
+# Raw third-party asset packs. The game only uses the sprites already copied to
+# assets/chapter3/tiles/; the pack licenses do not allow sharing the raw files.
+assets/chapter3/farm_packs/
+
+# Tooling output
+node_modules/
+playwright-report/
+test-results/
+*.log
+
+# Private source photos should never be committed
+private-photos/
+*.original.jpg
+
+# Music the author may use locally but that is not freely licensed (see audio/CREDITS.md).
+# The game falls back to its regular track when such a file is missing.
+audio/new_pool_music.mp3
