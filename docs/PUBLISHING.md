@@ -33,14 +33,14 @@
 
 1. Зарегистрируйся на https://github.com и установи GitHub Desktop: https://desktop.github.com
 2. В GitHub Desktop: **File → Add local repository** → выбери папку `game-project`.
-   Он скажет, что это не репозиторий, — нажми **create a repository** (имя, например, `pgsn-game`), «Create repository».
+   Он скажет, что это не репозиторий, — нажми **create a repository** (имя, например, `stripper-nikita`), «Create repository».
 3. Слева будет список файлов — проверь, что там **нет** `.claude` и `farm_packs`.
 4. Внизу слева напиши описание, например «Первая версия», нажми **Commit to main**.
 5. Сверху нажми **Publish repository**. Сними галочку «Keep this code private», если игра должна быть открытой.
 
 ## Способ 2 — командная строка (git уже установлен)
 
-Сначала создай пустой репозиторий на сайте: https://github.com/new → имя `pgsn-game` → **без** README и .gitignore → Create.
+Сначала создай пустой репозиторий на сайте: https://github.com/new → имя `stripper-nikita` → **без** README и .gitignore → Create.
 Потом в PowerShell:
 
 ```powershell
@@ -60,7 +60,7 @@ git status
 git commit -m "Первая версия игры"
 ```
 ```powershell
-git remote add origin https://github.com/ТВОЙ_ЛОГИН/pgsn-game.git
+git remote add origin https://github.com/ТВОЙ_ЛОГИН/stripper-nikita.git
 ```
 ```powershell
 git push -u origin main
@@ -72,7 +72,7 @@ git push -u origin main
 
 1. На странице репозитория: **Settings → Pages**.
 2. «Source»: **Deploy from a branch**, «Branch»: **main**, папка **/(root)** → Save.
-3. Через 1–2 минуты игра будет по адресу `https://ТВОЙ_ЛОГИН.github.io/pgsn-game/`.
+3. Через 1–2 минуты игра будет по адресу `https://ТВОЙ_ЛОГИН.github.io/stripper-nikita/`.
    Файл `.nojekyll` уже лежит в проекте — он нужен, чтобы GitHub не трогал файлы.
 
 ## После выкладки
