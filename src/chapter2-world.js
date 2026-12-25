@@ -93,13 +93,7 @@ function c1DrawSupplies(){
 }
 function c1DrawSurvivalHUD(){
  if(state!=='playing'||chapter2Active||c2SurvivalEnded||stage==='ending'||stage==='ch1BusDeparture')return;
- const drawBar=(x,y,label,value,color)=>{
-  ctx.fillStyle='rgba(9,15,14,.86)';ctx.fillRect(x,y,178,36);
-  ctx.fillStyle='#e7e9df';ctx.font='bold 11px Arial';ctx.textAlign='left';ctx.fillText(label,x+8,y+13);
-  ctx.fillStyle='#303a36';ctx.fillRect(x+8,y+20,162,9);
-  ctx.fillStyle=color;ctx.fillRect(x+8,y+20,162*value/100,9);
-  ctx.strokeStyle='rgba(230,235,222,.35)';ctx.strokeRect(x+8,y+20,162,9);
- };
+ const drawBar=uiBar;
  drawBar(14,76,'ЕДА',c2Hunger,'#d7ad58');drawBar(200,76,'ВОДА',c2Thirst,'#63b8d1');
 }
 const C2_USER_POSTER={x:2465,y:486,w:30,h:34,asset:'assets/chapter2/easter_eggs/user_poster.png'};
@@ -360,7 +354,7 @@ function c2UpdateSurvival(dt){
 }
 function c2DrawSurvivalHUD(){
  if(!chapter2Active||c2Scene!=='neighborhood'||c2SurvivalEnded)return;
- const drawBar=(x,y,label,value,color)=>{ctx.fillStyle='rgba(9,15,14,.86)';ctx.fillRect(x,y,178,36);ctx.fillStyle='#e7e9df';ctx.font='bold 11px Arial';ctx.textAlign='left';ctx.fillText(label,x+8,y+13);ctx.fillStyle='#303a36';ctx.fillRect(x+8,y+20,162,9);ctx.fillStyle=color;ctx.fillRect(x+8,y+20,162*value/100,9);ctx.strokeStyle='rgba(230,235,222,.35)';ctx.strokeRect(x+8,y+20,162,9);};
+ const drawBar=uiBar;
  drawBar(14,76,'ЕДА',c2Hunger,'#d7ad58');drawBar(200,76,'ВОДА',c2Thirst,'#63b8d1');
 }
 function c2DrawSupplies(){
@@ -492,7 +486,7 @@ function c2InspectNearby(){
 }
 function c2MovePlayer(dt){
  const p=c2Player();p.moving=false;let dx=0,dy=0;if(keys.w||keys.arrowup)dy--;if(keys.s||keys.arrowdown)dy++;if(keys.a||keys.arrowleft)dx--;if(keys.d||keys.arrowright)dx++;
- const m=Math.hypot(dx,dy);if(!m)return;p.moving=true;p.walkPhase=(p.walkPhase||0)+dt*8;const survivalFactor=Math.min(1,Math.max(.45,Math.min(c2Hunger,c2Thirst)/100));const speed=(c2Drank?258:178)*survivalFactor;dx=dx/m*speed*dt;dy=dy/m*speed*dt;
+ const m=Math.hypot(dx,dy);if(!m)return;p.moving=true;p.walkPhase=(p.walkPhase||0)+dt*8;const survivalFactor=Math.min(1,Math.max(.45,Math.min(c2Hunger,c2Thirst)/100));const speed=(c2Drank?258:178)*survivalFactor*p1RunMul();dx=dx/m*speed*dt;dy=dy/m*speed*dt;
  const edgePad=c2Scene==='apartment'?28:42;const nx=clamp(p.x+dx,edgePad,c2SceneSize().w-edgePad),ny=clamp(p.y+dy,edgePad,c2SceneSize().h-edgePad);
  if(!c2Collides(nx,p.y))p.x=nx;if(!c2Collides(p.x,ny))p.y=ny;
  if(Math.abs(dx)>Math.abs(dy))p.dir=dx>0?'right':'left';else p.dir=dy>0?'down':'up';

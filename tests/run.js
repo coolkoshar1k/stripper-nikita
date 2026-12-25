@@ -44,7 +44,7 @@ group('index.html scripts exist and load in the right order', fail => {
   for (const s of scripts) if (!exists(s)) fail('missing script ' + s);
   const at = s => scripts.indexOf(s);
   if (at('src/assets.js') !== 0) fail('src/assets.js must load first');
-  if (at('src/boot.js') !== scripts.length - 1) fail('src/boot.js must load last');
+  if (at('src/boot.js') !== scripts.length - 3 || at('src/account.js') !== scripts.length - 1) fail('src/boot.js must load last, only src/online-config.js and src/account.js come after it');
   for (const s of scripts.filter(s => /^src\/chapter/.test(s))) if (at(s) < at('src/core.js')) fail(s + ' loads before src/core.js');
   for (const s of scripts.filter(s => /^chapters\//.test(s))) if (at(s) > at('src/core.js')) fail(s + ' must load before src/core.js');
   for (const f of walk('src').filter(f => f.endsWith('.js'))) if (!scripts.includes(f)) fail(f + ' is not loaded by index.html');
@@ -95,7 +95,7 @@ group('atlas and sprite names used in drawing calls are registered', fail => {
 // ---------- 4. dialogues ----------
 const dlgWin = {};
 for (const f of scripts.filter(s => /^chapters\/.*dialogues\.js$/.test(s))) vm.runInNewContext(read(f), { window: dlgWin, console });
-const BOOKS = { 1: dlgWin.DEFAULT_DIALOGUES, 2: dlgWin.CHAPTER2_DIALOGUES, 3: dlgWin.CHAPTER3_DIALOGUES, 4: dlgWin.CHAPTER4_DIALOGUES, 5: dlgWin.CHAPTER5_DIALOGUES, 6: dlgWin.CHAPTER6_DIALOGUES };
+const BOOKS = { 1: dlgWin.DEFAULT_DIALOGUES, 2: dlgWin.CHAPTER2_DIALOGUES, 3: dlgWin.CHAPTER3_DIALOGUES, 4: dlgWin.CHAPTER4_DIALOGUES, 5: dlgWin.CHAPTER5_DIALOGUES, 6: dlgWin.CHAPTER6_DIALOGUES, p2_1: dlgWin.PART2_CH1_DIALOGUES, p2_2: dlgWin.PART2_CH2_DIALOGUES, p2_3: dlgWin.PART2_CH3_DIALOGUES, p2_4: dlgWin.PART2_CH4_DIALOGUES, p2_5: dlgWin.PART2_CH5_DIALOGUES };
 const EFFECT = /^!?[\p{L}\w]+([=+\-].*)?$/u, COND = /^!?[\p{L}\w]+(\s*(=|>=|<=|>|<)\s*[\p{L}\w.+-]+)?$/u;
 group('dialogue format (lines, choices, effects, conditions)', (fail, warn) => {
   for (const [ch, book] of Object.entries(BOOKS)) {
@@ -126,7 +126,7 @@ group('dialogue format (lines, choices, effects, conditions)', (fail, warn) => {
   }
 });
 group('every dialogue key used in the code exists', fail => {
-  const calls = [[/startDialogue\('(\w+)'/g, 1], [/c2StartScriptDialogue\('(\w+)'/g, 2], [/c3Dialogue\('(\w+)'/g, 3], [/c4Dialogue\('(\w+)'/g, 4], [/c5Say\('(\w+)'/g, 5], [/c6Say\('(\w+)'/g, 6]];
+  const calls = [[/startDialogue\('(\w+)'/g, 1], [/c2StartScriptDialogue\('(\w+)'/g, 2], [/c3Dialogue\('(\w+)'/g, 3], [/c4Dialogue\('(\w+)'/g, 4], [/c5Say\('(\w+)'/g, 5], [/c6Say\('(\w+)'/g, 6], [/p21Say\('(\w+)'/g, 'p2_1'], [/p22Say\('(\w+)'/g, 'p2_2'], [/p23Say\('(\w+)'/g, 'p2_3'], [/p24Say\('(\w+)'(?!\+)/g, 'p2_4'], [/p25Say\('(\w+)'(?!\+)/g, 'p2_5']];
   for (const { f, t } of srcText) for (const [re, ch] of calls) for (const m of t.matchAll(re)) if (!BOOKS[ch] || !(m[1] in BOOKS[ch])) fail(`${f}: dialogue "${m[1]}" is not in chapter ${ch} dialogues`);
   // arrays of keys, e.g. c5Say(['badTalk1','badTalk2','badTalk3'][ph])
   for (const { f, t } of srcText) for (const m of t.matchAll(/c5Say\(\[([^\]]+)\]/g)) for (const k of m[1].match(/'(\w+)'/g) || []) if (!(k.slice(1, -1) in BOOKS[5])) fail(`${f}: dialogue ${k} is not in chapter 5 dialogues`);

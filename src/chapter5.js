@@ -81,7 +81,7 @@ function c5Update(dt){
  if(c5Scene==='deep'&&c5UpdateDeep(dt))return;
  // movement
  let dx=0,dy=0;if(keys.w||keys.arrowup)dy--;if(keys.s||keys.arrowdown)dy++;if(keys.a||keys.arrowleft)dx--;if(keys.d||keys.arrowright)dx++;
- if(dx||dy){const sp=(c3SwimFree?120:c5Scene==='yard'?185:160)*dt,n=Math.hypot(dx,dy),mx=dx/n*sp,my=dy/n*sp;
+ if(dx||dy){const sp=(c3SwimFree?120:c5Scene==='yard'?185:160)*p1RunMul()*dt,n=Math.hypot(dx,dy),mx=dx/n*sp,my=dy/n*sp;
   if(!c5Blocked(p.x+mx,p.y))p.x+=mx;if(!c5Blocked(p.x,p.y+my))p.y+=my;
   p.moving=true;p.walkPhase=(p.walkPhase||0)+dt*9;p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');}
  if(c5Scene==='yard'){

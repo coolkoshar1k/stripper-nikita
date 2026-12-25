@@ -40,7 +40,7 @@ function collision(x,y,who){
 function moveActor(p,dx,dy,dt,who){
  const m=Math.hypot(dx,dy);if(!m)return;p.moving=true;p.walkPhase=(p.walkPhase||0)+dt*8;
  const wet=who==='nikita'&&stage==='collectHats'&&insideLake(p.x,p.y,0);
- const baseSpeed=who==='nikita'&&stage==='collectHats'?(wet?106:150):who==='sergey'?190:175;
+ const baseSpeed=(who==='nikita'&&stage==='collectHats'?(wet?106:150):who==='sergey'?190:175)*p1RunMul();
  const survivalFactor=Math.max(.45,Math.min(c2Hunger,c2Thirst)/100);
  const sp=baseSpeed*survivalFactor;
  dx=dx/m*sp*dt;dy=dy/m*sp*dt;
@@ -312,7 +312,7 @@ function drawChapter1EasterEggs(layer){
 
 function drawWorld(){
  ctx.fillStyle='#14201a';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2-camera.x,H/2-camera.y);drawGround();drawNatureDetails();
- fences.forEach(drawFence);drawVillageProps();drawChapter1EasterEggs('behind_tree');drawBusStop();drawSign();drawChapter1EasterEggs('front');c1DrawSupplies();c1DrawPages();
+ fences.forEach(drawFence);drawVillageProps();drawChapter1EasterEggs('behind_tree');drawBusStop();drawSign();drawChapter1EasterEggs('front');if(!part2Active&&!p2MenuOpen){c1DrawSupplies();c1DrawPages();}
  if(stage==='collectHats'||stage==='returnHats'){for(const hat of hats)if(!hat.got)drawHat(hat.x,hat.y);}
  // Houses, trees, residents and the heroes are depth sorted by where they stand (their feet / base).
  const depth=[];
@@ -322,6 +322,7 @@ function drawWorld(){
  civilians.forEach(n=>depth.push({y:n.y-6+C1_FEET,draw:()=>drawCivilian(n)}));
  for(const n of ['sergey','nikita','abdu'])if(actors[n].visible)depth.push({y:actors[n].y+C1_FEET,draw:()=>drawActor(n,actors[n])});
  if(typeof c6Layers==='function')depth.push(...c6Layers());
+ if(typeof p2Layers==='function')depth.push(...p2Layers());
  depth.sort((a,b)=>a.y-b.y);for(const l of depth)l.draw();
  // While swimming, Sergey passes under the bridge: draw the bridge (and the pie on it) over him again.
  if(stage==='swim'){const im=worldImgs.bridge;if(arykBridge.kind&&im&&im.complete&&im.naturalWidth)ctx.drawImage(im,arykBridge.x,arykBridge.y,arykBridge.w,arykBridge.h);drawChapter1EasterEggs('front');}
@@ -330,9 +331,9 @@ function drawWorld(){
  // Bus left at the village stop
  drawBus(70,690,.58);
  ctx.restore();
- if(!chapter5Active){drawWaypoint();c1DrawSurvivalHUD();c1DrawPagesHUD();} // chapter 5/6 reuse the village without its HUD
+ if(!chapter5Active&&!part2Active&&!p2MenuOpen){drawWaypoint();c1DrawSurvivalHUD();c1DrawPagesHUD();} // chapter 5/6 and Part 2 reuse the village without its HUD
  // Contextual E prompt for objects in reach.
- if(state==='playing'&&!dialogueOpen&&!editorOpen&&!chapter5Active){
+ if(state==='playing'&&!dialogueOpen&&!editorOpen&&!chapter5Active&&!part2Active){
   const missionNear=(stage==='collectHats'&&dist(actors.nikita,actors.sergey)<108)||(stage==='meetAbdu'&&dist(actors.sergey,actors.abdu)<140)||(stage==='toNikita'&&dist(actors.sergey,actors.nikita)<140)||(stage==='toAryk'&&dist(actors.sergey,aryk.entry)<140)||(stage==='ch1ToBus'&&dist(actors.sergey,busStop)<140);
   const supply=c1NearestSupply(),pageNear=c1NearestPage();
   if(pageNear!==null){const pg=C1_PAGES[pageNear],sp=worldToScreen(pg.x,pg.y);roundRect(ctx,clamp(sp.x,94,W-94)-82,clamp(sp.y-48,44,H-45)-14,164,26,5,'#081419e8','#e5d79b');ctx.fillStyle='#f4f8f4';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText('E · ПОДОБРАТЬ СТРАНИЦУ',clamp(sp.x,94,W-94),clamp(sp.y-48,44,H-45)+3);}
@@ -369,6 +370,7 @@ function drawWaypoint(){
 function update(dt){
  elapsed+=dt;syncSoundForScene();if(texturePanelOpen)return;if(state==='intro'){introTime+=dt;return;}if(state!=='playing')return;
  for(const actor of Object.values(actors))actor.moving=false;
+ if(part2Active){p2Update(dt);return;}
  if(stage==='ch1BusDeparture'){c1DepartureTimer+=dt;if(c1DepartureTimer>=2.7)c2EnterChapter2();return;}
  if(chapter2Active){if(dialogueOpen||editorOpen)return;c2Update(dt);return;}if(chapter5Active){c3UpdateFade(dt);if(dialogueOpen||editorOpen)return;c5Update(dt);return;}if(chapter4Active){c4UpdateFade(dt);if(dialogueOpen||editorOpen)return;c4Update(dt);return;}if(chapter3Active){if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').classList.remove('show');}c3UpdateFade(dt);if(dialogueOpen||editorOpen)return;c3Update(dt);c3UpdateHint();return;}
  if(dialogueOpen||editorOpen)return;
@@ -445,7 +447,7 @@ function c1DrawPages(){
   ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(-8,-9,18,22);ctx.fillStyle='#f3ecd6';ctx.fillRect(-10,-12,18,22);ctx.fillStyle='#9c8f73';for(let k=0;k<4;k++)ctx.fillRect(-7,-7+k*4,12,1);
   ctx.restore();});
 }
-function c1DrawPagesHUD(){const n=c1PagesFound.size,t=C1_PAGES.length;ctx.fillStyle='#071015cc';ctx.fillRect(W-210,128,192,30);ctx.strokeStyle='#d8c78f88';ctx.strokeRect(W-210,128,192,30);ctx.fillStyle=n===t?'#bde8a8':'#f1e6c2';ctx.font='bold 12px Arial';ctx.textAlign='left';ctx.fillText('Страницы «Ниги»: '+n+'/'+t,W-198,148);}
+function c1DrawPagesHUD(){const n=c1PagesFound.size,t=C1_PAGES.length;uiPanel(W-210,128,192,30);ctx.fillStyle=n===t?'#3f8f48':'#3a2a1f';ctx.font='900 12px "Trebuchet MS",Arial';ctx.textAlign='left';ctx.fillText('Страницы «Ниги»: '+n+'/'+t,W-198,148);}
 function beginSwim(){stage='swim';controlled='sergey';actors.sergey.x=aryk.x+aryk.w/2;actors.sergey.y=swimStartY;actors.sergey.dir='up';setObjective('Доплывите до алмаза в конце арыка. Удерживайте W');showToast('Течение сильное: не отпускайте W',2.8);}
 function updateHint(){
  if(chapter2Active){if(dialogueOpen)$('hint').textContent='Enter — следующая реплика';else c2UpdateHint();return;}

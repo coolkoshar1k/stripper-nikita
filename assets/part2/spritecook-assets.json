@@ -1,0 +1,7 @@
+[
+ {"asset_id":"c417e28d-9919-4f8f-b7f3-cc859d8aa511","label":"style ref: characters/nikita_front.png"},
+ {"asset_id":"fb01cf8e-2a23-4ae8-a3e1-cf17e4ea8dd5","label":"style ref: world/house_1.png"},
+ {"asset_id":"b7743193-7774-44da-8272-6c5efd9e9c2f","label":"old Serebrita sheet, replaced by the author sprites serebrita_*.png (file removed)"},
+ {"asset_id":"fbccb43f-280e-4941-93fc-3a278a54fb20","label":"part2/characters/stepfathers_sheet.png (row 1 heavy, row 2 thin; front, back, right, left)"},
+ {"asset_id":"5e53c31c-5ef4-42bc-9a38-8aa06c08436c","label":"part2/props_sheet.png (greenhouse, garage, cypress, garden bed, weed, watering can)"}
+]

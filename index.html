@@ -11,10 +11,12 @@
 <canvas id="game" width="960" height="600" aria-label="Игровое поле"></canvas>
 <div id="title-screen" class="screen">
   <div class="panel">
-    <div class="eyebrow">Приключение · версия 1.0-pre42 · главы 1–5 и финал</div>
+    <div class="eyebrow">Приключение · версия 1.0-pre81 · главы 1–5 и финал</div>
     <h1><span>Стриптизер</span> <span>Никита</span></h1>
     <p class="sub">Сергей едет в глухой кишлак. Впереди лесопосадка, Никита, лазурное озеро и много приключений.</p>
+    <button id="continue-save" class="primary continue-save" style="display:none">⟲ ПРОДОЛЖИТЬ</button>
     <button id="start" class="primary">▶ НАЧАТЬ ПОЕЗДКУ</button>
+    <button id="open-part2" class="secondary other-ending open-part2" style="display:none">★ ЧАСТЬ 2</button>
     <button id="other-ending" class="secondary other-ending" style="display:none">ДРУГАЯ КОНЦОВКА</button>
     <button id="final-chapter" class="secondary other-ending final-chapter" style="display:none">★ ФИНАЛЬНАЯ ГЛАВА</button>
     <a id="old-project" class="secondary other-ending old-project" href="https://coolkoshar1k.github.io/world-of-gays/" target="_blank" rel="noopener">★ СТАРЫЙ ПРОЕКТ</a>
@@ -23,6 +25,8 @@
       <button id="texture-toggle-title" class="secondary">▦ ТЕКСТУРЫ</button>
       <button id="open-editor-title" class="secondary">✎ ДИАЛОГИ</button>
       <button id="open-chapter-gate" class="secondary">🔒 ГЛАВЫ</button>
+      <button id="open-board" class="secondary">🏆 ЛИДЕРЫ</button>
+      <button id="acc-chip" class="secondary">👤 ВОЙТИ</button>
     </div>
     <div id="player-code" class="player-code" style="display:none"></div>
     <details class="controls-box">
@@ -31,6 +35,8 @@
         <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / стрелки — ходить</div>
         <div><kbd>E</kbd> действие, взять еду и воду</div>
         <div><kbd>Enter</kbd> следующая реплика</div>
+        <div><kbd>Shift</kbd> бег · <kbd>Esc</kbd> пауза</div>
+        <div>Игра сохраняется сама в начале каждой главы — кнопка «Продолжить»</div>
         <div><kbd>I</kbd> инвентарь (глава 2)</div>
         <div><kbd>W</kbd>/<kbd>S</kbd> плыть против течения / назад</div>
       </div>
@@ -55,8 +61,10 @@
         <option value="5">Глава 5 · Шашлыки (хорошая концовка)</option>
         <option value="5b">Глава 5 · Плохая концовка</option>
         <option value="6">Финальная глава</option>
+        <option value="p2">Часть 2 · меню</option>
       </select>
       <button id="chapter-gate-start" class="primary">ЗАПУСТИТЬ ГЛАВУ</button>
+      <button id="god-toggle" class="secondary" style="display:none">★ РЕЖИМ БОГА: ВЫКЛ</button>
     </div>
     <button id="chapter-gate-close" class="secondary">ЗАКРЫТЬ</button>
     <div class="chapter-gate-foot">Режим разработчика. Прогресс обычного прохождения не требуется.</div>
@@ -68,7 +76,7 @@
 <div id="hud">
   <div id="topbar">
     <div class="hud-card"><div id="chapter-label">ГЛАВА 1 · НАЧАЛО</div><div id="objective">Идите к лесополосе</div></div>
-    <div id="right-hud"><div class="hud-card" id="clock">18:46 · КИШЛАК</div><button id="inventory-toggle" style="display:none">ИНВЕНТАРЬ [I]</button><button id="texture-toggle-hud">ТЕКСТУРЫ</button><button id="sound-toggle-hud">ЗВУК ♫</button><button id="edit-dialogues">ДИАЛОГИ</button></div>
+    <div id="right-hud"><div class="hud-card" id="clock">18:46 · КИШЛАК</div><button id="inventory-toggle" style="display:none">ИНВЕНТАРЬ [I]</button><button id="pause-btn" style="display:none">ПАУЗА [ESC]</button><button id="p2-switch-btn" style="display:none">ГЕРОИ [TAB]</button><button id="p2-map-btn" style="display:none">КАРТА [M]</button><button id="p2-menu-btn" style="display:none">МЕНЮ [ESC]</button><button id="texture-toggle-hud">ТЕКСТУРЫ</button><button id="sound-toggle-hud">ЗВУК ♫</button><button id="edit-dialogues">ДИАЛОГИ</button></div>
   </div>
   <div id="toast"></div>
   <div id="chapter-card"><div class="chapter-small">ДЕРЕВЯННАЯ ТАБЛИЧКА</div><div class="chapter-big">Глава 1<br>Начало</div></div>
@@ -90,6 +98,21 @@
     <select id="chapter2-audio-pack">
       <option value="original">Мои оригинальные треки</option>
       <option value="alternate">Альтернативный набор</option>
+    </select>
+  </label>
+  <label class="audio-pack-label">Ночная музыка (часть 2, глава 1)
+    <select id="p2-night-music">
+      <option value="calm">Lonely Night (обычная)</option>
+      <option value="athaz">Athazagoraphobia</option>
+    </select>
+  </label>
+  <label class="audio-pack-label">Музыка космоса (часть 2)
+    <select id="p2-space-music">
+      <option value="violin">Скрипка, потом ускоренная</option>
+      <option value="plain">Обычная, потом ускоренная</option>
+      <option value="violinOnly">Только скрипка</option>
+      <option value="plainOnly">Только обычная</option>
+      <option value="fastOnly">Только ускоренная</option>
     </select>
   </label>
   <button id="sound-mute" type="button">ВЫКЛЮЧИТЬ ЗВУК</button>
@@ -125,9 +148,9 @@
     <div class="editor-actions"><button id="reset-dialogues" class="cancel">СБРОСИТЬ</button><button id="close-editor" class="cancel">ЗАКРЫТЬ</button><button id="save-dialogues">СОХРАНИТЬ</button></div>
   </div>
 </div>
-<div id="ending-card"><div class="end-panel"><div class="eyebrow">ГЛАВА 1</div><h2>Начало завершено</h2><p>Сергей дочитывает «Нигу». Пора возвращаться домой.</p><button id="continue-chapter2" class="primary">ИДТИ К АВТОБУСУ</button><button id="continue-chapter4" class="primary" style="display:none">ПРОДОЛЖИТЬ · ГЛАВА 4</button><button id="continue-chapter5" class="primary" style="display:none">ПРОДОЛЖИТЬ · ГЛАВА 5</button><button id="continue-other" class="primary" style="display:none">ДРУГАЯ КОНЦОВКА</button><button id="continue-final" class="primary" style="display:none">★ ФИНАЛЬНАЯ ГЛАВА</button><button id="restart" class="secondary">НАЧАТЬ СНАЧАЛА</button></div></div>
+<div id="ending-card"><div class="end-panel"><div class="eyebrow">ГЛАВА 1</div><h2>Начало завершено</h2><p>Сергей дочитывает «Нигу». Пора возвращаться домой.</p><button id="continue-chapter2" class="primary">ИДТИ К АВТОБУСУ</button><button id="continue-chapter4" class="primary" style="display:none">ПРОДОЛЖИТЬ · ГЛАВА 4</button><button id="continue-chapter5" class="primary" style="display:none">ПРОДОЛЖИТЬ · ГЛАВА 5</button><button id="continue-other" class="primary" style="display:none">ДРУГАЯ КОНЦОВКА</button><button id="continue-final" class="primary" style="display:none">★ ФИНАЛЬНАЯ ГЛАВА</button><button id="continue-part2" class="primary" style="display:none">★ ПРОЙТИ 2 ЧАСТЬ</button><button id="restart" class="secondary">НАЧАТЬ СНАЧАЛА</button></div></div>
 <div id="chapter2-title"><div class="title-panel"><div class="title-small">ПРИБЫТИЕ ДОМОЙ</div><div class="title-big">Глава 2</div><div class="title-big" style="font-size:clamp(24px,4vw,36px)">Подвал</div><div class="title-sub">18:57 · РАЙОН СЕРГЕЯ</div></div></div>
-<div id="survival-gameover" style="display:none"><div class="end-panel"><div class="eyebrow" id="survival-chapter-label">ГЛАВА 1 · ВЫЖИВАНИЕ</div><h2>Больше не получается продолжать путь</h2><p>Запасы еды или воды закончились. В следующий раз собирайте припасы по дороге и следите за показателями.</p><button id="survival-restart" class="primary">НАЧАТЬ ЗАНОВО</button></div></div>
+<div id="survival-gameover" style="display:none"><div class="end-panel"><div class="eyebrow" id="survival-chapter-label">ГЛАВА 1 · ВЫЖИВАНИЕ</div><h2>Больше не получается продолжать путь</h2><p>Запасы еды или воды закончились. В следующий раз собирайте припасы по дороге и следите за показателями.</p><button id="survival-load" class="primary" style="display:none">↺ С ПОСЛЕДНЕГО СОХРАНЕНИЯ</button><button id="survival-restart" class="secondary">НАЧАТЬ ЗАНОВО</button></div></div>
 <div id="chapter2-ending"><div class="end-panel"><div class="eyebrow">ГЛАВА 2 · ПОДВАЛ</div><h2>Поля</h2><p>Абдугудбай приводит Сергея на поля. Вторая глава завершена.</p><button id="restart-after-ch2" class="primary">ПРОДОЛЖИТЬ · ГЛАВА 3</button></div></div>
 <div id="inventory-panel" aria-label="Инвентарь">
   <div class="inventory-window">
@@ -139,9 +162,111 @@
 </div>
 <div id="touch-ui">
   <div id="stick-zone"><div id="stick-base"><div id="stick-knob"></div></div></div>
-  <div id="touch-buttons"><button id="tb-space" data-key=" " aria-label="Пробел">␣</button><button id="tb-e" data-key="e" aria-label="Действие">E</button></div>
+  <div id="touch-buttons"><button id="tb-run" data-key="shift" aria-label="Бег">БЕГ</button><button id="tb-space" data-key=" " aria-label="Пробел">␣</button><button id="tb-e" data-key="e" aria-label="Действие">E</button></div>
+  <div id="touch-lanes"><div><button data-key="arrowleft" aria-label="Влево">◀</button><button data-key="arrowdown" aria-label="Вниз">▼</button></div><div><button data-key="arrowup" aria-label="Вверх">▲</button><button data-key="arrowright" aria-label="Вправо">▶</button></div></div>
   <div id="touch-grill"><button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="4">4</button></div>
 </div>
+<div id="part2-title" class="screen" style="display:none">
+  <div class="p2-panel p2-title-panel">
+    <div class="eyebrow">Часть вторая · новое приключение</div>
+    <h1 class="p2-logo"><span>Стриптизер<br>Никита</span><b class="p2-two" aria-label="Часть 2">2</b></h1>
+    <p class="sub">Глава 1 · Ночное приключение. Никита возвращается домой, а ночью в дом ломятся отчимы.</p>
+    <button id="p2-new" class="p2-btn primary">▶ НОВАЯ ИГРА</button>
+    <button id="p2-continue" class="p2-btn" style="display:none">⟲ ПРОДОЛЖИТЬ</button>
+    <button id="p2-load-menu" class="p2-btn" style="display:none">📂 ЗАГРУЗИТЬ</button>
+    <button id="p2-chapters-btn" class="p2-btn">🔒 ГЛАВЫ И КОНЦОВКИ</button>
+    <div class="p2-row"><button id="p2-board" class="p2-btn secondary">🏆 ЛИДЕРЫ</button><button id="acc-chip2" class="p2-btn secondary">👤 ВОЙТИ</button></div>
+    <div class="p2-row"><button id="p2-sound-title" class="p2-btn secondary">♪ ЗВУК</button><button id="p2-texture-title" class="p2-btn secondary">▦ ТЕКСТУРЫ</button></div>
+    <button id="p2-back" class="p2-btn secondary">← ЧАСТЬ 1</button>
+    <details class="p2-controls"><summary>Управление и новое во 2 части</summary>
+      <div><kbd>WASD</kbd> / стрелки — ходить, <kbd>Shift</kbd> — бег (тратит выносливость)</div>
+      <div><kbd>E</kbd> — действие, <kbd>Tab</kbd> — смена персонажа</div>
+      <div><kbd>M</kbd> — карта двора</div>
+      <div><kbd>Esc</kbd> — пауза: сохранение в 3 ячейки, загрузка, звук</div>
+      <div>Игра сохраняется сама в начале каждого этапа главы</div>
+    </details>
+  </div>
+</div>
+<div id="p2-pause" class="screen p2-overlay" style="display:none">
+  <div class="p2-panel">
+    <div class="eyebrow">ПАУЗА · ESC</div><h2>Часть 2</h2>
+    <button id="p2-resume" class="p2-btn primary">▶ ПРОДОЛЖИТЬ</button>
+    <button id="p2-save-btn" class="p2-btn">💾 СОХРАНИТЬ</button>
+    <button id="p2-load-btn" class="p2-btn">📂 ЗАГРУЗИТЬ</button>
+    <div class="p2-row"><button id="p2-sound-btn" class="p2-btn secondary">♪ ЗВУК</button><button id="p2-texture-btn" class="p2-btn secondary">▦ ТЕКСТУРЫ</button></div>
+    <button id="p2-quit" class="p2-btn secondary">⏏ В МЕНЮ ЧАСТИ 2</button>
+  </div>
+</div>
+<div id="p2-chapters" class="screen p2-overlay" style="display:none;z-index:62">
+  <div class="p2-panel">
+    <div class="eyebrow">ЧАСТЬ 2</div><h2>Выбор главы</h2>
+    <p class="sub">Глава начинается сначала, сохранения в ячейках не пропадут. В таблицу лидеров такой запуск не идёт.</p>
+    <div id="p2-chapter-list" class="p2-slot-list"></div>
+    <button id="p2-chapters-close" class="p2-btn secondary">НАЗАД</button>
+  </div>
+</div>
+<div id="p2-saves" class="screen p2-overlay" style="display:none;z-index:62">
+  <div class="p2-panel">
+    <div class="eyebrow" id="p2-saves-mode">СОХРАНЕНИЕ</div><h2 id="p2-saves-title">Куда сохранить?</h2>
+    <p class="sub" id="p2-saves-note"></p>
+    <div id="p2-slot-list" class="p2-slot-list"></div>
+    <button id="p2-saves-close" class="p2-btn secondary">НАЗАД</button>
+  </div>
+</div>
+<div id="p2-gameover" class="screen p2-overlay" style="display:none;z-index:64">
+  <div class="p2-panel">
+    <div class="eyebrow">ЧАСТЬ 2 · НОЧЬ</div><h2 id="p2-gameover-title">Вас нашли</h2>
+    <p class="sub" id="p2-gameover-text"></p>
+    <button id="p2-retry" class="p2-btn primary">↺ С ПОСЛЕДНЕГО СОХРАНЕНИЯ</button>
+    <button id="p2-gameover-menu" class="p2-btn secondary">В МЕНЮ ЧАСТИ 2</button>
+  </div>
+</div>
+<div id="p2-end" class="screen p2-overlay" style="display:none;z-index:64">
+  <div class="p2-panel">
+    <div class="eyebrow">ЧАСТЬ 2 · ГЛАВА 1</div><h2>Ночное приключение</h2>
+    <p class="sub">Никита идёт на встречу с Серёгой. Продолжение следует…</p>
+    <button id="p2-end-menu" class="p2-btn primary">В МЕНЮ ЧАСТИ 2</button>
+  </div>
+</div>
+<div id="acc-window" class="screen p2-overlay" style="display:none;z-index:92">
+  <div class="p2-panel">
+    <div class="eyebrow">ИГРОК</div><h2>Как вас зовут?</h2>
+    <p class="sub">Без имени играть нельзя: под ним вы будете в таблице лидеров. Пароль не нужен.</p>
+    <input id="acc-name" class="acc-input" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Имя, 3–16 символов" aria-label="Имя игрока">
+    <div id="acc-code-row" style="display:none"><input id="acc-code" class="acc-input" maxlength="9" autocomplete="off" spellcheck="false" placeholder="Код игрока XXXX-XXXX" aria-label="Код игрока"></div>
+    <p id="acc-error" class="acc-error" role="alert"></p>
+    <button id="acc-ok" class="p2-btn primary">ИГРАТЬ</button>
+    <div class="p2-row"><button id="acc-have" class="p2-btn secondary">У МЕНЯ ЕСТЬ КОД</button><button id="acc-close" class="p2-btn secondary">НАЗАД</button></div>
+    <p id="acc-public" class="acc-small"></p>
+  </div>
+</div>
+<div id="acc-board" class="screen p2-overlay" style="display:none;z-index:91">
+  <div class="p2-panel acc-board-panel">
+    <div class="eyebrow">ЛИДЕРЫ</div><h2>Скорость прохождения</h2>
+    <div id="acc-tabs" class="acc-tabs"></div>
+    <div id="acc-table" class="acc-table"></div>
+    <p id="acc-note" class="acc-small"></p>
+    <p class="acc-small">Считается только игра, без пауз и меню: лучшее время каждой главы, вместе. Главы, запущенные через «ГЛАВЫ», не считаются.</p>
+    <p id="acc-mycode" class="acc-small"></p>
+    <button id="acc-board-close" class="p2-btn secondary">НАЗАД</button>
+  </div>
+</div>
+<div id="p2-switch" aria-label="Смена персонажа"></div>
+<div id="ui-ask" class="screen p2-overlay" style="display:none;z-index:90">
+  <div class="p2-panel"><h2 style="font-size:18px">Вы уверены?</h2><p class="sub" id="ui-ask-text"></p>
+    <div class="p2-row"><button id="ui-ask-yes" class="p2-btn primary">ДА</button><button id="ui-ask-no" class="p2-btn secondary">НЕТ</button></div></div>
+</div>
+<div id="god-panel" style="display:none"></div>
+<div id="pause" class="screen p2-overlay" style="display:none;z-index:40">
+  <div class="p2-panel">
+    <div class="eyebrow">ПАУЗА · ESC</div><h2>Игра на паузе</h2>
+    <p class="sub">Игра сохраняется сама в начале каждой главы.</p>
+    <button id="pause-resume" class="p2-btn primary">▶ ПРОДОЛЖИТЬ</button>
+    <div class="p2-row"><button id="pause-sound" class="p2-btn secondary">♪ ЗВУК</button><button id="pause-texture" class="p2-btn secondary">▦ ТЕКСТУРЫ</button></div>
+    <button id="pause-menu" class="p2-btn secondary">⏏ В ГЛАВНОЕ МЕНЮ</button>
+  </div>
+</div>
+<div id="save-indicator">💾 Сохранено</div>
 <div id="rotate-hint"><div class="rotate-icon">📱</div><p>Поверните телефон горизонтально</p></div>
 </div>
 <script src="src/assets.js"></script>
@@ -151,6 +276,11 @@
 <script src="chapters/chapter4/dialogues.js"></script>
 <script src="chapters/chapter5/dialogues.js"></script>
 <script src="chapters/chapter6/dialogues.js"></script>
+<script src="chapters/part2/dialogues.js"></script>
+<script src="chapters/part2/ch2-dialogues.js"></script>
+<script src="chapters/part2/ch3-dialogues.js"></script>
+<script src="chapters/part2/ch4-dialogues.js"></script>
+<script src="chapters/part2/ch5-dialogues.js"></script>
 <script src="chapters/chapter1/easter-eggs.js"></script>
 <script src="src/core.js"></script>
 <script src="src/intro.js"></script>
@@ -166,8 +296,35 @@
 <script src="src/chapter5-battle.js"></script>
 <script src="src/chapter5-bad.js"></script>
 <script src="src/chapter6.js"></script>
+<script src="src/save.js"></script>
+<script src="src/part2.js"></script>
+<script src="src/part2-ch1-map.js"></script>
+<script src="src/part2-ch1.js"></script>
+<script src="src/part2-ch1-street.js"></script>
+<script src="src/part2-ch1-house.js"></script>
+<script src="src/part2-ch2.js"></script>
+<script src="src/part2-ch2-fest.js"></script>
+<script src="src/part2-ch2-space.js"></script>
+<script src="src/part2-ch3.js"></script>
+<script src="src/part2-ch3-hotel.js"></script>
+<script src="src/part2-ch3-dream.js"></script>
+<script src="src/part2-ch4.js"></script>
+<script src="src/part2-ch4-memory.js"></script>
+<script src="src/part2-ch4-edit.js"></script>
+<script src="src/part2-ch4-dream.js"></script>
+<script src="src/part2-ch4-dream2.js"></script>
+<script src="src/part2-ch5.js"></script>
+<script src="src/part2-ch5-track.js"></script>
+<script src="src/part2-ch5-battle.js"></script>
+<script src="src/part2-ch5-fx.js"></script>
+<script src="src/part2-ch5-intro.js"></script>
+<script src="src/part2-ch5-endings.js"></script>
+<script src="src/god.js"></script>
+<script src="src/pause.js"></script>
 <script src="src/mobile.js"></script>
 <script src="src/boot.js"></script>
+<script src="src/online-config.js"></script>
+<script src="src/account.js"></script>
 
 </body>
 </html>

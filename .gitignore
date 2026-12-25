@@ -25,3 +25,7 @@ private-photos/
 # Music the author may use locally but that is not freely licensed (see audio/CREDITS.md).
 # The game falls back to its regular track when such a file is missing.
 audio/new_pool_music.mp3
+# Track borrowed from a Roblox developer: local only, until the author has permission to publish it
+audio/part2/athazagoraphobia.mp3
+# Fan track «Time Paradox», taken from a video: local only, its author and licence are not known
+audio/part2/time_paradox.m4a

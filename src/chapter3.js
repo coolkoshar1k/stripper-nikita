@@ -454,7 +454,7 @@ function c3Update(dt){
  if(c3TeaSitting)return;
  if(sergeyBedPose)return;
  if(typeof c3ExtraUpdate==='function'&&c3ExtraUpdate(dt))return;
- const p=c3Actor(),speed=(c3SwimFree?120:185)*dt;if(c3SwimFree)c3SwimTime+=dt;let dx=0,dy=0;
+ const p=c3Actor(),speed=(c3SwimFree?120:185)*p1RunMul()*dt;if(c3SwimFree)c3SwimTime+=dt;let dx=0,dy=0;
  if(keys.w||keys.arrowup)dy--;if(keys.s||keys.arrowdown)dy++;if(keys.a||keys.arrowleft)dx--;if(keys.d||keys.arrowright)dx++;
  if(dx||dy){
   const n=Math.hypot(dx,dy),mx=dx/n*speed,my=dy/n*speed;

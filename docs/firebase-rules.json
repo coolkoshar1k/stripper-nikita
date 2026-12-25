@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "players": {
+      ".read": true,
+      "$name": {
+        ".write": "newData.exists() && newData.parent().parent().child('secrets').child($name).child('n').val() === now",
+        ".validate": "newData.hasChildren(['n', 'l']) && newData.child('n').isString() && newData.child('n').val().length >= 3 && newData.child('n').val().length <= 16 && newData.child('n').val().toLowerCase() === $name && newData.child('l').val() === now",
+        "n": {},
+        "l": {},
+        "f": { ".validate": "newData.isNumber()" },
+        "e": { ".validate": "newData.isString() && newData.val().length <= 3" },
+        "b": { "$chapter": { ".validate": "$chapter.matches(/^(p[1-5]|[1-6])$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000" } },
+        "$other": { ".validate": false }
+      }
+    },
+    "secrets": {
+      "$name": {
+        ".write": "newData.exists() && (!data.exists() || data.child('k').val() === newData.child('k').val())",
+        ".validate": "newData.hasChildren(['k', 'n']) && newData.child('k').isString() && newData.child('k').val().length === 9 && newData.child('n').val() === now",
+        "k": {},
+        "n": {},
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

@@ -53,4 +53,5 @@ function c6End(){
  c5Ended=true;const card=$('ending-card');card.style.display='flex';card.querySelector('.eyebrow').textContent='ФИНАЛЬНАЯ ГЛАВА';card.querySelector('h2').textContent='Конец?';
  card.querySelector('p').innerHTML='Друзья ещё долго сидели на лавочке. Продолжение следует...';
  for(const id of ['continue-chapter2','continue-chapter4','continue-chapter5','continue-other','continue-final']){const b=$(id);if(b)b.style.display='none';}
+ if(typeof p2UnlockFromFinal==='function')p2UnlockFromFinal(); // shows «★ ПРОЙТИ 2 ЧАСТЬ»
 }

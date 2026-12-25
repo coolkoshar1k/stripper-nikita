@@ -77,7 +77,7 @@ function c4Update(dt){
  if(c4Scene==='dream'&&c4DreamPhase>=2){dx=0;dy=0;}
  if(c4xFreeze(dt)){dx=0;dy=0;}
  if(dx||dy){
-  const speed=(c4Scene==='dream'?(c4x.battery>0?120:85):c4Swimming?115:185)*dt,n=Math.hypot(dx,dy),mx=dx/n*speed,my=dy/n*speed;
+  const speed=(c4Scene==='dream'?(c4x.battery>0?120:85):c4Swimming?115:185)*p1RunMul()*dt,n=Math.hypot(dx,dy),mx=dx/n*speed,my=dy/n*speed;
   if(c4Swimming){p.x=clamp(p.x+mx,C4_POOL.x+20,C4_POOL.x+C4_POOL.w-10);p.y=clamp(p.y+my,C4_LANE4.y0+8,C4_LANE4.y1-30);}
   else{if(!c4Blocked(p.x+mx,p.y+30))p.x+=mx;if(!c4Blocked(p.x,p.y+30+my))p.y+=my;}
   p.moving=true;p.walkPhase=(p.walkPhase||0)+dt*9;p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');

@@ -33,6 +33,7 @@ function c5bRusyaGone(){return c5Route==='bad'&&c5b&&c5b.rusyaTaken;}
 // ---------- helpers ----------
 function c5bDist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
 function c5bWalk(a,dt,speed,blocked){
+ speed*=p1RunMul();
  let dx=0,dy=0;if(keys.w||keys.arrowup)dy--;if(keys.s||keys.arrowdown)dy++;if(keys.a||keys.arrowleft)dx--;if(keys.d||keys.arrowright)dx++;
  a.moving=false;if(!dx&&!dy)return;const n=Math.hypot(dx,dy),mx=dx/n*speed*dt,my=dy/n*speed*dt;
  if(!blocked(a.x+mx,a.y))a.x+=mx;if(!blocked(a.x,a.y+my))a.y+=my;

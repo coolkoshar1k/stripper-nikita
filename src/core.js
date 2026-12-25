@@ -137,9 +137,9 @@ const inspectables=[
 ];
 function nearestInspectable(p,max=66){let best=null,bestD=max;for(const item of inspectables){const d=dist(p,item);if(d<bestD){best=item;bestD=d;}}return best;}
 function inspectItem(item){if(!item)return;playSfx('dialogue');dialogueQueue=[{speaker:'Сергей',audio:null,text:item.text}];dialogueIndex=0;afterDialogue=null;dialogueOpen=true;for(const k in keys)keys[k]=false;$('dialogue').classList.add('visible');showDialogueLine();}
-function showToast(t,time=2.7){$('toast').textContent=t;$('toast').classList.add('show');toastTimer=time;}
-function setObjective(t){$('objective').textContent=t;}
-function getImagePortrait(speaker){const s=(speaker||'').toLowerCase();if(s.includes('военный')&&chapter2Imgs.military_portrait)return chapter2Imgs.military_portrait;if(s.includes('скелет')&&chapter2Imgs.skeleton_portrait)return chapter2Imgs.skeleton_portrait;if(s.includes('джони')||s.includes('джонатан')||s.includes('jonathan'))return imgs.joni_portrait||imgs.sergey_portrait;if(s.includes('абду'))return imgs.abdu_portrait;if(s.includes('рус'))return imgs.rusya_portrait;if((s.includes('тень')||s.includes('???')||s.includes('голос'))&&typeof c5ShadowPortrait!=='undefined')return c5ShadowPortrait;if(typeof townsfolkImgs!=='undefined'){if(s.includes('бабушк'))return townsfolkImgs.grandma_front;if(s.includes('мальчик'))return townsfolkImgs.friend_2_front;if(s.includes('житель'))return townsfolkImgs.villager_b_front;}if((s.includes('отец')||s.includes('незнаком'))&&typeof c5bFatherPortrait==='function')return c5bFatherPortrait();if(s.includes('никит'))return imgs.nikita_portrait;if(s.includes('серг'))return imgs.sergey_portrait;return imgs.sergey_portrait;}
+function showToast(t,time=2.7){$('toast').textContent=typeof touchText==='function'?touchText(t):t;$('toast').classList.add('show');toastTimer=time;}
+function setObjective(t){$('objective').textContent=typeof touchText==='function'?touchText(t):t;}
+function getImagePortrait(speaker){const s=(speaker||'').toLowerCase();if(typeof p2Portrait==='function'){const p=p2Portrait(s);if(p)return p;}if(s.includes('военный')&&chapter2Imgs.military_portrait)return chapter2Imgs.military_portrait;if(s.includes('скелет')&&chapter2Imgs.skeleton_portrait)return chapter2Imgs.skeleton_portrait;if(s.includes('джони')||s.includes('джонатан')||s.includes('jonathan'))return imgs.joni_portrait||imgs.sergey_portrait;if(s.includes('абду'))return imgs.abdu_portrait;if(s.includes('рус'))return imgs.rusya_portrait;if((s.includes('тень')||s.includes('???')||s.includes('голос'))&&typeof c5ShadowPortrait!=='undefined')return c5ShadowPortrait;if(typeof townsfolkImgs!=='undefined'){if(s.includes('бабушк'))return townsfolkImgs.grandma_front;if(s.includes('мальчик'))return townsfolkImgs.friend_2_front;if(s.includes('житель'))return townsfolkImgs.villager_b_front;}if((s.includes('отец')||s.includes('незнаком'))&&typeof c5bFatherPortrait==='function')return c5bFatherPortrait();if(s.includes('никит'))return imgs.nikita_portrait;if(s.includes('серг'))return imgs.sergey_portrait;return imgs.sergey_portrait;}
 // ---------- Player decisions ----------
 // Everything Sergey chooses is stored here and saved in the browser, so later chapters and the ending can react.
 // flags: named decisions (e.g. dream=told); rel: attitude of each character (+/-); log: what was chosen and where.
@@ -207,7 +207,7 @@ function moveChoice(delta){const d=dialogueQueue[dialogueIndex];if(!d||!d.choice
 function pickChoice(i){
  const d=dialogueQueue[dialogueIndex];if(!d||!d.choice||!d.options[i])return;
  const o=d.options[i];storyApply(o.effects,o.text);playSfx('confirm');
- dialogueQueue.splice(dialogueIndex,1,{speaker:'Сергей',audio:null,text:o.text},...o.reply);
+ dialogueQueue.splice(dialogueIndex,1,{speaker:d.speaker||'Сергей',audio:null,text:o.text},...o.reply);
  choiceIndex=0;showDialogueLine();
 }
 function parseDialogue(key){return parseDialogueText(dialogueText[key]||'');}
@@ -283,7 +283,7 @@ let ambientIsOn=false;function setAmbience(on){if(!MUSIC_ASSETS.river_ambience)r
 // Tracks that are sound beds (water, birds, field) rather than music: the river ambience is not layered on top of them.
 const AMBIENCE_TRACKS=new Set(['new_music_lake','new_music_village','new_music_fields','field_wind_ambience']);
 function musicIsAmbience(key){return AMBIENCE_TRACKS.has(musicFileFor(key));}
-function syncSoundForScene(){if(!musicStarted)return;if(chapter2Active){setAmbience(false);return;}if(typeof chapter4Active!=='undefined'&&chapter4Active){fadeToMusic(c4MusicKey());setAmbience(c4Scene==='pool'&&!musicIsAmbience(c4MusicKey()));return;}if(typeof chapter5Active!=='undefined'&&chapter5Active){fadeToMusic(c5MusicKey());setAmbience(false);return;}if(typeof chapter3Active!=='undefined'&&chapter3Active){fadeToMusic(c2AudioPack==='original'&&(c3Scene==='fields'||c3Scene==='orchard')?'music_fields':'music_village');setAmbience(!!c3SwimFree);return;}if(stage==='chapter2')return;let key='music_village';if(stage==='collectHats')key='music_lake';else if(stage==='swim'||stage==='ending')key='music_river';fadeToMusic(key);setAmbience(stage==='collectHats'||stage==='swim');}
+function syncSoundForScene(){if(!musicStarted)return;if(typeof part2Active!=='undefined'&&(part2Active||p2MenuOpen)){fadeToMusic(p2MusicKey());setAmbience(false);return;}if(chapter2Active){setAmbience(false);return;}if(typeof chapter4Active!=='undefined'&&chapter4Active){fadeToMusic(c4MusicKey());setAmbience(c4Scene==='pool'&&!musicIsAmbience(c4MusicKey()));return;}if(typeof chapter5Active!=='undefined'&&chapter5Active){fadeToMusic(c5MusicKey());setAmbience(false);return;}if(typeof chapter3Active!=='undefined'&&chapter3Active){fadeToMusic(c2AudioPack==='original'&&(c3Scene==='fields'||c3Scene==='orchard')?'music_fields':'music_village');setAmbience(!!c3SwimFree);return;}if(stage==='chapter2')return;let key='music_village';if(stage==='collectHats')key='music_lake';else if(stage==='swim'||stage==='ending')key='music_river';fadeToMusic(key);setAmbience(stage==='collectHats'||stage==='swim');}
 function changeSoundLevels(){
  if(musicPlayer&&!musicPlayer.paused)musicPlayer.volume=soundMuted?0:musicVolume;
  if(ambientPlayer)ambientPlayer.volume=soundMuted?0:ambienceVolume;
@@ -317,7 +317,7 @@ function showDialogueLine(){
  while(dialogueQueue[dialogueIndex]&&dialogueQueue[dialogueIndex].cond&&!storyCheck(dialogueQueue[dialogueIndex].cond))dialogueQueue.splice(dialogueIndex,1);
  const d=dialogueQueue[dialogueIndex];if(!d){dialogueIndex=dialogueQueue.length-1;dialogueQueue.push({speaker:'',text:''});dialogueIndex=dialogueQueue.length-1;nextDialogue();return;}
  $('speaker').textContent=d.speaker.toUpperCase();$('line').textContent=d.text;
- $('portrait').src=getImagePortrait(d.speaker).src;
+ {const sys=/^систем/i.test(d.speaker||'');$('portrait-frame').style.display=sys?'none':'';$('dialogue').classList.toggle('no-portrait',sys);if(!sys)$('portrait').src=getImagePortrait(d.speaker).src;}
  $('voice-note').textContent=d.audio?'Голосовая дорожка: '+d.audio:'Enter — следующая реплика';
  $('continue').textContent='ДАЛЕЕ ▶';
  if(d.choice){$('voice-note').textContent='1–'+d.options.length+' или ↑/↓ — выбрать · Enter — ответить';$('continue').textContent='ОТВЕТИТЬ ▶';}
@@ -432,4 +432,27 @@ function updatePlayerMenu(){
  if(fin){const e=endingsDone();fin.style.display=e.good&&e.bad?'':'none';}
  if(btn){btn.style.display=other?'':'none';btn.textContent=other==='bad'?'☾ ДРУГАЯ КОНЦОВКА (ПЛОХАЯ)':'☀ ДРУГАЯ КОНЦОВКА (ХОРОШАЯ)';}
  if(code){if(personalCodeUnlocked()){const e=endingsDone();code.style.display='';code.innerHTML='Концовки: '+((e.good?1:0)+(e.bad?1:0))+'/2 · ваш код для выбора глав: <b>'+personalCode()+'</b>';}else code.style.display='none';}
+}
+
+// ---------- Canvas UI in the main-menu style (cream panel, dark-brown outline, rounded) ----------
+function uiPanel(x,y,w,h,r=10){
+ ctx.save();ctx.fillStyle='#2b1d17';ctx.beginPath();ctx.roundRect(x,y+3,w,h,r);ctx.fill();
+ ctx.fillStyle='#fff6dcf2';ctx.strokeStyle='#2b1d17';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();ctx.stroke();ctx.restore();
+}
+function uiBar(x,y,label,value,color,w=178){
+ uiPanel(x,y,w,38);ctx.save();
+ ctx.fillStyle='#3a2a1f';ctx.font='900 11px "Trebuchet MS",Arial';ctx.textAlign='left';ctx.fillText(label,x+10,y+14);
+ ctx.fillStyle='#f4e6c1';ctx.strokeStyle='#2b1d17';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x+9,y+20,w-18,10,5);ctx.fill();ctx.stroke();
+ if(value>0){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x+10,y+21,Math.max(4,(w-20)*clamp(value,0,100)/100),8,4);ctx.fill();}
+ ctx.restore();
+}
+
+// In-game yes/no question. The browser's own confirm() is not used: some browsers (and embedded previews)
+// block it and answer «Cancel» silently, which made «new game» do nothing.
+// Running in Part 1: hold Shift to move 1.6 times faster (Part 2 has its own run with stamina, see p2Walk).
+function p1RunMul(){return keys.shift&&state==='playing'&&!(typeof part2Active!=='undefined'&&part2Active)?1.6:1;}
+function uiAsk(text,onYes,yes='ДА',no='НЕТ'){
+ const box=$('ui-ask');$('ui-ask-text').textContent=text;$('ui-ask-yes').textContent=yes;$('ui-ask-no').textContent=no;box.style.display='flex';
+ const close=()=>{box.style.display='none';$('ui-ask-yes').onclick=null;$('ui-ask-no').onclick=null;};
+ $('ui-ask-yes').onclick=()=>{close();onYes();};$('ui-ask-no').onclick=close;$('ui-ask-yes').focus();
 }

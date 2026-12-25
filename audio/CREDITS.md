@@ -28,3 +28,45 @@
 | `new_ch2_basement.ogg` | подъезд и подвал (гл. 5) | Dungeon Ambience | yd | https://opengameart.org/content/dungeon-ambience |
 
 Чтобы заменить трек — положите свой файл с тем же именем (или поменяйте путь в `src/assets.js`).
+
+## Часть 2 (CC0, OpenGameArt)
+
+| Файл | Где звучит | Трек | Автор | Источник |
+|---|---|---|---|---|
+| `p2_night_calm.ogg` | меню части 2, лавочка, дорога домой, вечер дома | Lonely Night | Centurion_of_war | https://opengameart.org/node/162656 |
+| `p2_night_tension.ogg` | ночь с отчимами | Project Utopia (seamless loop) | congusbongus | https://opengameart.org/content/project-utopia-seamless-loop |
+
+Звуки `p2_caught.wav`, `p2_door_bang.wav`, `p2_doorbell.wav`, `p2_message.wav`, `p2_phone.wav` — заглушки из `tools/make-part2-sfx.js`. Свой файл с тем же именем заменит заглушку.
+
+## Космос в главе 2 части 2 (CC0, OpenGameArt)
+
+Какой трек играет, выбирается в настройках звука: «Музыка космоса (часть 2)». По умолчанию сначала скрипка, после половины заданий — ускоренный.
+
+| Файл | Трек | Автор | Лицензия | Источник |
+|---|---|---|---|---|
+| `space/space_arp_violin.ogg` | Space Arp (violin treated) | Centurion_of_war | CC0 | https://opengameart.org/content/space-arp |
+| `space/space_arp.ogg` | Space Arp | Centurion_of_war | CC0 | https://opengameart.org/content/space-arp (файл прислал автор) |
+| `space/space_arp_faster.ogg` | Space Arp (faster) | Centurion_of_war | CC0 | https://opengameart.org/content/space-arp |
+
+## Сон «Закулисье» в главе 3 части 2 (CC0, OpenGameArt)
+
+| Файл | Где звучит | Трек | Автор | Источник |
+|---|---|---|---|---|
+| `part2/dream_corridor.wav` | бесконечный коридор | Echoes of the Past | isaiah658 | https://opengameart.org/content/echoes-of-the-past |
+| `part2/dream_pools.ogg` | бассейны | Heavenly Loop | isaiah658 | https://opengameart.org/content/heavenly-loop |
+| `part2/dream_mirrors.wav` | зеркала | Awestruck | isaiah658 | https://opengameart.org/content/awestruck |
+| `part2/dream_chase.mp3` | погоня | Menacing Otherworld | Ruskerdax | https://opengameart.org/content/menacing-otherworld |
+
+Запас на другие главы — `tools/listen-dream.html`: ещё 12 треков со ссылками и лицензиями и четыре своих (`part2/own_*.wav`), в игре не играют.
+
+Часть 2, день в махалле: `part2/own_yard_day.wav` — своя мелодия, из `tools/make-yard-music.js`.
+
+Часть 2, глава 5: `part2/time_paradox.m4a` — фанатский трек «Time Paradox» из видео, которое прислал автор игры. Автор трека и лицензия неизвестны: в репозиторий не попадает, для публикации заменить или получить разрешение.
+
+Часть 2, глава 4: `part2/own_memory.wav`, `part2/own_forest.wav`, `p2_crack.wav`, `p2_rewind.wav`, `p2_giggle.wav`, `p2_ignite.wav` — свои, из `tools/make-ch4-sounds.js`.
+
+## Не для публикации
+
+| Файл | Где звучит | Откуда |
+|---|---|---|
+| `part2/athazagoraphobia.mp3` | ночь в Майами (глава 3), по выбору — ночь в главе 1 части 2 | трек разработчика режима Roblox, взят автором без лицензии. Файл в `.gitignore`: перед публикацией игры нужно разрешение или замена |

@@ -8,6 +8,7 @@ function resetRunAndReload(){
 }
 function interact(){
  if(state!=='playing'||dialogueOpen||editorOpen||texturePanelOpen||c2SurvivalEnded||(chapter3Active&&c3FadePhase)||(chapter4Active&&c4FadePhase)||(chapter5Active&&c3FadePhase))return;
+ if(part2Active){p2Interact();return;}
  if(chapter2Active){c2Interact();return;}if(chapter3Active){c3Interact();return;}if(chapter4Active){c4Interact();return;}if(chapter5Active){c5Interact();return;}
  const page=c1NearestPage();if(page!==null){c1CollectPage(page);return;}
  const supply=c1NearestSupply();if(supply){c1CollectSupply(supply);return;}
@@ -34,7 +35,7 @@ function openEditor(){if(dialogueOpen)return;editorOpen=true;$('editor').style.d
 function closeEditor(){editorOpen=false;$('editor').style.display='none';}
 function saveEditor(){for(const k of Object.keys(DEFAULT_DIALOGUES)){dialogueText[k]=$('ed-'+k).value.trim()||DEFAULT_DIALOGUES[k];}try{localStorage.setItem('kishlak-dialogues-v3',JSON.stringify(dialogueText));}catch(e){showToast('Браузер не разрешил сохранить изменения.');}closeEditor();showToast('Диалоги сохранены',2);}
 function resetEditor(){dialogueText={...DEFAULT_DIALOGUES};for(const k of Object.keys(DEFAULT_DIALOGUES))$('ed-'+k).value=dialogueText[k];try{localStorage.removeItem('kishlak-dialogues-v3');}catch(e){}showToast('Восстановлены исходные диалоги',2);}
-function render(now){const dt=Math.max(0,Math.min(.033,(now-lastTime)/1000||0)); /* a frame stamped before lastTime must not run time backwards */lastTime=now;update(dt);if(state==='intro')drawIntro(introTime);else if(state==='title')drawToonTitle(elapsed);else if(chapter2Active)c2DrawScene();else if(chapter3Active)c3Draw();else if(chapter4Active)c4Draw();else if(chapter5Active)c5Draw();else drawWorld();requestAnimationFrame(render);}
+function render(now){const dt=Math.max(0,Math.min(.033,(now-lastTime)/1000||0)); /* a frame stamped before lastTime must not run time backwards */lastTime=now;update(dt);if(state==='intro')drawIntro(introTime);else if(state==='title'){if(p2MenuOpen)p2DrawMenuBg(dt);else drawToonTitle(elapsed);}else if(part2Active)p2Draw();else if(chapter2Active)c2DrawScene();else if(chapter3Active)c3Draw();else if(chapter4Active)c4Draw();else if(chapter5Active)c5Draw();else drawWorld();requestAnimationFrame(render);}
 function keyFromEvent(e){
  const physical={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyE:'e'};
  return physical[e.code]||e.key.toLowerCase();
@@ -42,6 +43,7 @@ function keyFromEvent(e){
 function keyDown(e){
  const k=keyFromEvent(e);
  if(texturePanelOpen){e.preventDefault();if(k==='escape')toggleTexturePanel(false);return;}
+ if(p2KeyDown(e,k))return;
  if(k==='i'&&!e.repeat&&state==='playing'&&chapter2Active){e.preventDefault();c2ToggleInventory();return;}
  if(k==='escape'&&c2InventoryOpen){e.preventDefault();c2ToggleInventory(false);return;}
  if(c2InventoryOpen){if(k==='escape')c2ToggleInventory(false);return;}
@@ -58,27 +60,36 @@ function keyDown(e){
  if(k==='escape'&&editorOpen)closeEditor();
 }
 function keyUp(e){keys[keyFromEvent(e)]=false;}
-function openChapterGate(){
- $('chapter-gate-password').disabled=false;$('chapter-gate-unlock').style.display='';$('chapter-gate').style.display='flex';$('chapter-gate-password').value='';$('chapter-gate-select-wrap').style.display='none';$('chapter-gate-note').textContent='Введите пароль, чтобы открыть выбор глав.';$('chapter-gate-password').focus();
+// target 'p2': after the right password the chapter list of Part 2 opens (once per visit), otherwise the list of Part 1 in the same window
+let chapterGateOpen=false,chapterGateFor='';
+function openChapterGate(target){
+ chapterGateFor=target==='p2'?'p2':'';
+ $('chapter-gate-password').disabled=false;$('chapter-gate-unlock').style.display='';$('chapter-gate').style.display='flex';$('chapter-gate-password').value='';$('chapter-gate-select-wrap').style.display='none';$('chapter-gate-note').textContent='Введите пароль или свой код игрока. Код начинает работать после первой концовки части 1.';$('chapter-gate-password').focus();
 }
 function closeChapterGate(){$('chapter-gate').style.display='none';}
 function unlockChapterGate(){
  const val=$('chapter-gate-password').value.trim(),codeOk=personalCodeUnlocked()&&val.toUpperCase().replace(/\s/g,'')===personalCode();
  if(val==='nikita_praym'||codeOk){
+  if(val==='nikita_praym'&&typeof godAdminUnlocked==='function')godAdminUnlocked();
+  chapterGateOpen=true;if(chapterGateFor==='p2'){closeChapterGate();p2OpenChapters();return;}
   $('chapter-gate-note').textContent='Доступ открыт. Выберите главу для прямого запуска.';$('chapter-gate-select-wrap').style.display='block';$('chapter-gate-password').disabled=true;$('chapter-gate-unlock').style.display='none';
- }else{$('chapter-gate-note').textContent=/^[A-Z2-9]{4}-?[A-Z2-9]{4}$/i.test(val)?'Этот код не подходит для этого устройства. Личный код работает только у того игрока, которому он выдан.':'Неверный пароль. Проверьте написание и регистр.';$('chapter-gate-password').select();}
+ }else{$('chapter-gate-note').textContent=/^[A-Z2-9]{4}-?[A-Z2-9]{4}$/i.test(val)?personalCodeUnlocked()?'Этот код не подходит. Работает только код того игрока, который сейчас играет.':'Код начнёт работать, когда вы пройдёте часть 1 до любой концовки.':'Неверный пароль. Проверьте написание и регистр.';$('chapter-gate-password').select();}
 }
-function launchSelectedChapter(){
- const chapter=$('chapter-gate-select').value;
- closeChapterGate();unlockSound();playSfx('confirm');clearKeys();
+function launchSelectedChapter(){launchChapter($('chapter-gate-select').value);}
+// Starts a chapter directly. keepSession: used by the save system (save.js), which has already put the saved
+// survival / chapter 2 progress into sessionStorage, so it must not be wiped here.
+function launchChapter(chapter,keepSession){
+ if(chapter==='p2'){closeChapterGate();unlockSound();p2OpenMenu();return;}
+ const wipe=()=>{if(keepSession)return;try{sessionStorage.removeItem(C2_SESSION_SAVE_KEY);sessionStorage.removeItem(SHARED_SURVIVAL_SESSION_KEY);}catch(e){}};
+ closeChapterGate();$('part2-title').style.display='none';p2MenuOpen=false;part2Active=false;p2SetHudButtons(false);unlockSound();playSfx('confirm');clearKeys();
  $('title-screen').style.display='none';$('intro-ui').style.display='none';$('hud').style.display='block';$('ending-card').style.display='none';$('chapter2-ending').style.display='none';$('chapter2-title').style.display='none';$('survival-gameover').style.display='none';$('dialogue').classList.remove('visible');dialogueOpen=false;state='playing';lastTime=performance.now();
  chapter2Active=false;chapter3Active=false;chapter4Active=false;chapter5Active=false;
  if(typeof stopChapter2Audio==='function')stopChapter2Audio(); // no chapter 2 city/stairwell sounds left playing
  if(chapter==='1'){
-  try{sessionStorage.removeItem(C2_SESSION_SAVE_KEY);sessionStorage.removeItem(SHARED_SURVIVAL_SESSION_KEY);}catch(e){}
-  resetChapterStart();stage='walkToForest';$('chapter-label').textContent='ГЛАВА 1 · НАЧАЛО';$('clock').textContent='18:46 · КИШЛАК';$('edit-dialogues').style.display='';$('inventory-toggle').style.display='none';setObjective('Идите к лесополосе');updateHint();
+  wipe();c2SurvivalEnded=false;
+  resetChapterStart();stage='walkToForest';$('chapter-label').textContent='ГЛАВА 1 · НАЧАЛО';$('clock').textContent='18:46 · КИШЛАК';$('edit-dialogues').style.display='';$('inventory-toggle').style.display='none';setObjective('Идите к лесополосе');updateHint();saveCheckpoint('1');
  }else if(chapter==='2'){
-  try{sessionStorage.removeItem(C2_SESSION_SAVE_KEY);sessionStorage.removeItem(SHARED_SURVIVAL_SESSION_KEY);}catch(e){}
+  wipe();
   c2EnterChapter2();
  }else if(chapter==='5b'){
   c5Start('bad');
@@ -89,17 +100,20 @@ function launchSelectedChapter(){
  }else if(chapter==='4'){
   c4Start();
  }else{
-  try{sessionStorage.removeItem(C2_SESSION_SAVE_KEY);sessionStorage.removeItem(SHARED_SURVIVAL_SESSION_KEY);}catch(e){}
+  wipe();
   c3Start();
  }
  $('game-wrap').focus({preventScroll:true});
 }
-$('open-chapter-gate').addEventListener('click',openChapterGate);
+$('open-chapter-gate').addEventListener('click',()=>openChapterGate());
 $('chapter-gate-close').addEventListener('click',()=>{closeChapterGate();$('chapter-gate-password').disabled=false;$('chapter-gate-unlock').style.display='';});
 $('chapter-gate-unlock').addEventListener('click',unlockChapterGate);
 $('chapter-gate-password').addEventListener('keydown',e=>{if(e.key==='Enter')unlockChapterGate();});
 $('chapter-gate-start').addEventListener('click',launchSelectedChapter);
-$('start').addEventListener('click',startGame);$('skip').addEventListener('click',e=>{e.preventDefault();skipIntro();});$('continue').addEventListener('click',nextDialogue);$('edit-dialogues').addEventListener('click',openEditor);$('open-editor-title').addEventListener('click',openEditor);$('close-editor').addEventListener('click',closeEditor);$('save-dialogues').addEventListener('click',saveEditor);$('reset-dialogues').addEventListener('click',resetEditor);
+$('start').addEventListener('click',()=>{const s=saveRead();if(s&&(s.chapter!=='1'||s.c1)){uiAsk('Начать новую игру? Сохранение «'+saveTitle(s)+'» будет заменено, когда пройдёт вступление.',startGame);return;}startGame();});
+$('continue-save').addEventListener('click',()=>saveContinue(false));
+$('survival-load').addEventListener('click',()=>saveContinue(true));
+saveUpdateMenu();$('skip').addEventListener('click',e=>{e.preventDefault();skipIntro();});$('continue').addEventListener('click',nextDialogue);$('edit-dialogues').addEventListener('click',openEditor);$('open-editor-title').addEventListener('click',openEditor);$('close-editor').addEventListener('click',closeEditor);$('save-dialogues').addEventListener('click',saveEditor);$('reset-dialogues').addEventListener('click',resetEditor);
 $('sound-toggle-title').addEventListener('click',()=>toggleSoundPanel());
 $('sound-toggle-hud').addEventListener('click',()=>toggleSoundPanel());
 $('sound-close').addEventListener('click',()=>toggleSoundPanel(false));
@@ -136,8 +150,15 @@ $('survival-restart')?.addEventListener('click',resetRunAndReload);
 document.addEventListener('keydown',keyDown,{passive:false});document.addEventListener('keyup',keyUp);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const k in keys)keys[k]=false;}});
 requestAnimationFrame(render);
+// Part 2 players come back straight to the Part 2 menu.
+try{if(part1Done()&&localStorage.getItem(LAST_PART_KEY)==='2')p2OpenMenu();}catch(e){}
 // Developer hook for local testing only: open index.html?dev to use window.__dev in the console.
+if(/[?&]dev\b/.test(location.search))fetch('tools/audit.js').then(r=>r.ok?r.text():'').then(t=>(0,eval)(t)).catch(()=>{});
 if(/[?&]dev\b/.test(location.search))window.__dev={
  c3:(fn)=>eval(fn),
+ // One short line about where the game is: cheaper to read than a screenshot.
+ state:()=>{const a=actors[controlled]||actors.sergey,p=typeof part2Active!=='undefined'&&part2Active&&typeof p21!=='undefined'&&p21;
+  return [state,p?'part2 '+p21.stage+'/'+p21.step+' scene='+p21.scene+(p21.hidden?' hidden='+p21.hidden:''):'stage='+stage+(chapter2Active?' ch2':'')+(chapter3Active?' ch3':'')+(chapter4Active?' ch4':'')+(chapter5Active?' ch5':''),
+   'player='+Math.round(p?actors.nikita.x:a.x)+','+Math.round(p?actors.nikita.y:a.y),dialogueOpen?'dialogue: '+((dialogueQueue[dialogueIndex]||{}).speaker||''):'','obj: '+$('objective').textContent].filter(Boolean).join(' | ');},
  sergey:actors.sergey,actors,joni:C3_JONI
 };

@@ -1,473 +1,148 @@
-## 1.0-pre9.5 — исправлен запуск третьей главы
-
-- Объявлены отсутствовавшие данные точек хлопка, фруктовых деревьев и секретных мест.
-- Объявлены состояния найденных секретов, собранных фруктов/хлопка и патруля хозяина сада.
-- Исправлена ошибка ReferenceError в строгом режиме JavaScript, из-за которой `c3Start()` прерывался, а первая отрисовка третьей главы останавливала цикл кадров.
-- Добавлен локальный smoke-тест: запуск `c3Start()`, первая отрисовка `c3Draw()` и обновление подсказки проходят без исключений.
-
-## 1.0-pre9.4 — парольный выбор главы
-
-- Добавлено секретное окно прямого запуска глав с паролем `nikita_praym`.
-- После ввода пароля можно выбрать главу 1, 2 или 3 и начать её напрямую, без прохождения предыдущих глав.
-- При прямом запуске главы 2 и 3 временные данные прохождения очищаются, чтобы тестовый старт начинался с безопасной стартовой точки.
-- Обычная кнопка «Начать поездку» и последовательное прохождение не изменены.
-- Это локальный режим разработчика: пароль проверяется на стороне клиента и не является защитой от просмотра исходного кода.
-
-## 1.0-pre8.10 — Chapter 2 audio sets and greener neighborhood
-
-- Added an in-game Chapter 2 audio-set selector: original user tracks or an alternative soundtrack/ambience set. The choice is saved with audio settings and can be changed at any time.
-- Original `ch2_*.mp3` and original ambience files remain untouched.
-- Added separate alternative `alt_ch2_*.mp3` soundtrack tracks and alternative ambience files. These are original procedural compositions/sound designs, not downloaded recordings.
-- Replaced the default apartment ambience when using the alternative set with a quieter designed room tone (fridge hum, muffled window traffic and sparse room/pipe ticks) rather than broadband white noise.
-- Expanded the courtyard from 65 to 87 placed tree anchors (+22), with road, building, shop and story-point clearance, more flower beds / plants, and a wider network of dirt footpaths through lawns.
-## 1.0-pre8.7 — audio routing and animation polish
-
-- Fixed the Chapter 1 per-frame music sync from overriding Chapter 2 tracks; Chapter 2 now owns its soundtrack routing.
-- Replaced overlapping crossfade Audio instances with one reusable music player that fades out, switches source, and fades in. This prevents old theme instances from remaining audible after rapid changes.
-- Added six original local ambience loops (city, birds, stairwell, apartment, basement and field wind) and three original one-shot SFX (Uncle Stepa reveal, tree shake and Nikita apartment door). Optional CC0 / CC-BY-SA natural-recording references are documented in `docs/SOUND_SOURCES.md`.
-- Chapter 2 music files from the user's uploaded 1.288.zip are preserved unchanged.
-- Increased the readability of character idle and walk animation and added subtle Chapter 2 tree/grass sway.
-- The short fields-arrival cue is non-looping and returns to the regular fields theme when its transition ends.
-
-## 1.0-pre8.5 — furniture collision, ambience, particles and audio hooks
-
-- Apartment collision changed to small feet-level furniture footprints; decorative upper sprite bounds and rugs no longer trap Sergey.
-- Added Chapter 2 particle ambience (dust, drifting leaves, field pollen) and subtle puddle / irrigation reflections.
-- Added animated window sheen and a visible tree-sway cue during the morning tree-shaking event.
-- Added chapter-specific music, ambience and one-shot SFX slots with exact user-supplied filenames documented in `audio/CHAPTER2_AUDIO_README.md`.
-- Added scene-aware ambience for neighborhood, stairwell, apartment, basement and fields; Chapter 1 music registry and original tracks remain unchanged.
-- Added event hooks for Uncle Stepa reveal, tree shaking, skeleton encounter, military peephole scene and arrival at the fields.
-
-## 1.0-pre8.4 — apartment interiors, Abdu placement and peephole scene
-
-- Reworked both Chapter 2 apartment interiors with a consistent cutaway room layout and corrected atlas source rectangles/aspect ratios (full kitchen counter, fridge, bed, wardrobe, sofa and table sprites).
-- Replaced the incorrect decorative floor atlas crop with the actual wooden floor tile; added readable wall/floor separation, window, wall art and better furniture grouping.
-- Moved Abdu's Chapter 2 meeting spawn to a verified open pavement location outside building/shop footprints and away from tree trunks; both first entry and resumed field-meet state use the same placement helper.
-- Unified Chapter 1 and Chapter 2 dialogue startup through one shared dialogue queue/panel flow while retaining the `Name: line` text-file format.
-- The military-door interaction now shows a dedicated peephole cutscene first. Two pixel-art uniformed visitors animate (one knocks, the other shifts and checks a folder); the military dialogue appears after the visual beat and stays over the peephole view.
-
-## 1.0-pre8.3 — session saves and tree collision fix
-
-- Chapter 2 progress and inventory now use `sessionStorage`, not `localStorage`: they survive scene changes and page reloads in the same tab, but are cleared when the browser session is closed.
-- Legacy persistent Chapter 2 saves are ignored, preventing stale window/building coordinates from being restored.
-- Restored player coordinates are checked against the active scene's collision map; invalid positions fall back to a safe scene spawn.
-- Tree collision now uses a compact trunk/base hitbox. Canopies no longer block movement, and nearby tree crowns no longer suppress trunk collision based on oversized overlap bounds.
-
 # Changelog
 
-## 1.0-pre8.11 — Chapter 1 survival system
-- Added Chapter 1 hunger and thirst, using the same 12-minute hunger and 8-minute thirst drain rates as Chapter 2.
-- Added ten one-time food and water pickups across the existing village, lake approach and irrigation-channel route, with proximity prompts and pixel-art item sprites.
-- Low hunger or thirst slows movement; reaching zero opens the shared survival game-over screen.
-- Hunger, thirst and Chapter 1 pickup state persist across reloads in the current tab and carry forward into Chapter 2 instead of resetting at the chapter transition.
-- Survival decay pauses during dialogue, title/intro screens, the swim sequence and ending/cinematic transitions.
-- Existing Chapter 1 dialogue, easter-egg data, story triggers and original assets remain unchanged.
+Старые версии: `docs/archive/CHANGELOG-до-pre59.md`.
 
-## 1.0-pre8.2 — полировка подъезда и третьего этажа
-- Исправлена геометрия подъездной лестницы: две лестничные секции Bitglow помещены в отдельный проём с площадкой, нижний марш оформлен перспективными ступенями и поручнями вместо плоской полосы.
-- Плитка подъезда и третьего этажа заменена на квадратный терраццо-пол с ровной сеткой швов и мелкими вкраплениями; рисунок больше не имитирует кирпичную кладку.
-- На третьем этаже оформлены отдельная ближняя стеновая полоса и передняя площадка, чтобы Сергей при появлении в точке (150, 455) стоял на полу, а не на текстуре стены.
-- Двери третьего этажа приведены к целочисленному масштабу 2x от исходных 32×48 пикселей атласа; сохранены исходные центры дверей и сюжетные точки взаимодействия.
-- Цветные поля финальной сцены сохранены: зелёные и золотистые ряды культур, грунтовая дорога и растительность остаются частью главы 2.
-- Новый пак не требуется: использованы уже подключённые Bitglow Pixel Interior LRK v1.1 и существующие природные текстуры проекта.
-- Изменения по-прежнему ограничены визуальными функциями главы 2, метаданными сборки и исправленной точкой появления из окна. Первая глава не изменялась.
+## 1.0-pre59 — часть 2, глава 2 «Фестиваль»
+- Глава 2 части 2 по сюжету автора (`src/part2-ch2.js`, реплики-черновики — `chapters/part2/ch2-dialogues.js`). После звонка Серёги в конце главы 1 сразу начинается глава 2.
+- Серёга звонит и зовёт выйти; встреча на переулке у двора по координатам автора. Звонит Руся — фестиваль. Никита сначала обедает дома, потом остановка у дома: Серёга, Руся, Абдугудбай, Джони. Автобус на фестиваль.
+- Фестиваль: площадь, сцена, кафе, костюмерная, толпа. Знакомство с Дианой (имя над ней иногда меняется на «Тон 618»). Кафе: всё меню три раза и десять литров масла. Костюмы: Никита — банан, Серёга — стекловата, Абду — гангстер, Джони — гигачад, Диана — бургер. Друзья ходят за Никитой цепочкой.
+- Выступление — мини-игра с нотами: четыре дорожки, стрелки или W A S D, оценки «идеально / хорошо / мимо», комбо, шкала жюри. Нужно 60 %, иначе заново.
+- Вечер: дорога домой, прогулка, лавочка в парке, Никита закрывает глаза — и оказывается в открытом космосе. По стеклянным дорожкам он идёт, вне стекла плывёт. Старые задания: 10 голубых шапок, голубые стринги, скелет в гавайке, хлопок, ключ и шкафчик №4. Музыка: Space Arp, после трёх заданий — ускоренная. Когда всё сделано, появляется папа на золотом сияющем троне. Никита просыпается на лавочке, управление переходит к Сергею, карточка конца главы.
+- Спрайты Дианы от автора (обычные и бургер) вырезаны из картинок: `assets/part2/characters/diana_*.png`, исходники — `assets/part2/characters/src/`.
+- Промпты для костюмов (банан, стекловата, гангстер, гигачад) — в конце `docs/CHARACTER_PROMPTS.md`. Пока картинок нет, в игре заглушка: исходный спрайт с подкраской.
+- Режим бога: N пропускает этапы главы 2 (в мини-игре — сразу победа, в космосе — все задания).
+- Новый браузерный тест главы 2.
 
-## 1.0-pre8.1 — подъезд, третий этаж и выход через окно
-- Исправлена точка появления Сергея после выхода из окна: он больше не появляется внутри фасада соседнего девятиэтажного дома; новая точка находится на свободном участке перед домом.
-- Полностью переработана отрисовка подъезда: состаренная штукатурка, нижняя окрашенная панель, плиточный пол, лестничные пролёты из атласа Bitglow, почтовые ящики, щитки, объявления, трубы и освещение.
-- Переработан третий этаж: две стены коридора, отдельный слой терраццо-пола, квартиры с дверями из Bitglow atlas, таблички, коврики, почтовые ящики, радиатор и пожарный шкаф.
-- Сохранены исходные координаты входов, дверей, лестницы, переходов и сюжетных триггеров.
-- Поля в финальной сцене получили цветные сельскохозяйственные участки, зелёные/золотистые ряды растений и грунтовую дорогу вместо серого blockout.
-- Внешний пак не добавлялся: для лестниц и дверей используется уже включённый Bitglow PixelInterior v1.1; остальные элементы нарисованы средствами Canvas.
-- Изменения ограничены визуальными функциями главы 2 и координатой перехода из окна. Глава 1 и её исходные ресурсы не изменялись.
+## 1.0-pre60 — космос: стекло, чёрная дыра, глитчи, новые задания
+- Музыка космоса выбирается в настройках звука («Музыка космоса (часть 2)»): скрипка или обычная, потом ускоренная, или один трек на весь сон. По умолчанию скрипка. Обычный Space Arp от автора — `audio/space/space_arp.ogg`, все три трека теперь в `audio/space/`.
+- Стекло: толщина плиты, швы между большими панелями, светлые и тёмные грани, бегущий блик, искры. Никита отражается в стекле под ногами, от шагов расходятся круги. Свет трона тоже отражается.
+- Вместо планеты — пиксельная чёрная дыра: вращающийся аккреционный диск, изогнутый свет над тенью, фотонное кольцо. Маленькая планета осталась в углу.
+- Заданий в космосе 9 вместо 5: добавлены баня (постоять в пару 6 секунд), батарейки для фонарика (3), очки Джони, забег с Русей по стеклянной дорожке (бежать с Shift).
+- Глитчи-воспоминания: после каждого выполненного задания и сами по себе раз в 13–24 секунды поверх космоса на секунду проступает старая сцена (озеро, кишлак, ночная махалля) или портрет героя, кадр рвётся на полосы, с подписью вроде «ЛАЗУРНОЕ ОЗЕРО · ГОЛУБЫЕ ШАПКИ».
+- Промпты костюмов переписаны: Gemini получает две картинки, спрайт героя и фото костюма, и переносит костюм с фото, а не с описания.
+- Космос вынесен в `src/part2-ch2-space.js`.
 
-## 1.0-pre7 — polish of Chapter 2 neighborhood
-- Increased the visible height and width of apartment-building facades while retaining the original building footprints, entrances and story coordinates.
-- Re-anchored facade bottoms, plinths, entrance doors and collision rectangles to one consistent ground baseline; corrected doors on buildings that previously had the north-side flag.
-- Removed the decorative pale outline around apartment blocks.
-- Rebuilt shop facades as coherent storefronts with one mounted sign, a single striped awning, display windows, goods silhouettes and an entrance door; moved the product shop out of the neighbouring building footprint and kept it off the roadway.
-- Added more courtyard trees, shrubs, grass tufts, wildflowers, planted beds and worn pedestrian paths. Plant placement avoids building facades, shop fronts, doors and roads.
-- Chapter 2 dialogue now uses the same portrait-left dialogue window as Chapter 1 instead of hiding the portrait in placeholder conversations.
-- Added optional examination descriptions for trees and flowerbeds and short ambient conversations with courtyard residents.
-- Chapter 1 scenes, asset files, dialogue files, easter eggs and story coordinates were not edited.
+## 1.0-pre61 — правки главы 2 по отзыву автора
+- Джони снова такого роста, как в главе 3 части 1 (147 px, раньше был 82). В костюме гигачада тоже.
+- Реплики «Системы» идут без портрета во всей игре (раньше показывалось фото Серёги).
+- Фестиваль собран из спрайтов частей 1: деревья, кусты, цветы, подсолнухи, фонари, скамейки, урны, забор у дороги, торговые лотки. Кафе и костюмерная — фасады магазинов из главы 2 вместо нарисованных шатров. Пол сцены — доски из атласа интерьеров, за сценой красный занавес.
+- Кафе внутри: отдельный зал с плиткой, окнами, стойкой, холодильником, растениями и столиками из атласов главы 2. Друзья сидят за длинным столом, Никита садится к ним, после разговора с официантом стол заставляется тарелками и десятью бутылками масла.
+- Побочные задания на фестивале (необязательные): три порции сахарной ваты для Дианы, тир (6 выстрелов, сбить 4 утки из 5, приз — плюшевый банан), кепка Абду в кустах. Счёт побочных — в строке задания.
+- Трон папы — детальный пиксельный спрайт (золото, красный бархат, мраморные ступени, корона с камнем) и лучи света. Файл `assets/part2/space/throne.png`, если появится, заменит его; промпт — в конце `docs/CHARACTER_PROMPTS.md`.
+- Фестиваль и кафе вынесены в `src/part2-ch2-fest.js`.
 
-## 1.0-pre5 — Chapter 2 visual and interaction pass
-- Increased Chapter 2 apartment-building facade scale while preserving building anchors and story entrance coordinates.
-- Removed floating building/floor/shop labels; added compact physical shop signboards.
-- Rebuilt residential entrance and interior doors with visible frames, panels, thresholds and handles.
-- Added a dedicated pixel-art skeleton sprite and separate dialogue portrait (sunglasses, Hawaiian shirt).
-- Increased Sergey movement speed after drinking the bottle.
-- Added Undertale-style environmental inspection text for selected Chapter 2 objects and fixtures.
-- Chapter 1 files and gameplay remain untouched.
-- Apartment interior tileset integration is pending user-provided assets.
+## 1.0-pre62 — часть 2, глава 3 «Майами»
+- Глава 3 части 2 (`src/part2-ch3.js`, реплики-черновики — `chapters/part2/ch3-dialogues.js`). Сюжет — черновик Claude по идеям автора (`docs/PART2_STORY_DRAFT.md`). После главы 2 сразу начинается глава 3.
+- Карта Майами 3000×2400 из спрайтов автора (`assets/part2/miami/`): набережная с таверной, лотками, фонарями и пальмами; причал с лодками и яхтами; белый город на трёх террасах с подпорными стенами и лестницами; наверху часовня и мельницы; оливковая роща на западе; холм со смотровой площадкой; пляж с зонтами и маяк. Море с бликами и прибоем, чайки, лепестки бугенвиллеи, пальмы и оливы качаются, музыка из таверны громче, когда подходишь ближе. Купаться можно у пляжа.
+- Сюжет: самолёт (Серёга и Джони) → причал, встреча с Никитой → отель отменил бронь «по звонку Никиты» → официант: «вчера ушёл, не заплатив» → паспорт Никиты на крыше дома с виноградом → закат на смотровой, Серёга видит второго Никиту в толпе → «Это ещё не конец» → ночь за Никиту: голос, сложенная одежда у моря, «Приятного отдыха» → Никита и Награда впервые видят друг друга, как в меме из «Образцового самца» (камера скачет между ними, оба поворачивают головы), Награда исчезает.
+- В городе Tab переключает Серёгу и Никиту. Побочные задания: рыбалка (3 рыбы), арбуз для Джони, маяк, искупаться.
+- Летние спрайты героев и местные жители (официант, хозяйка отеля, продавец, рыбак) — от автора, `assets/part2/characters/`.
+- Режим бога: N проходит этапы главы 3.
+- Новый браузерный тест главы 3 (достижимость всех точек, сюжет до конца главы).
 
-## 1.0-pre4 — визуальная интеграция главы 2
-- В город главы 2 подключены фасады панельных домов и выбранные уличные спрайты из бесплатного CUTE SOVIET PIXEL PACK v1.1 от RedTramway.
-- Фасадный спрайт двухцветного девятиэтажного дома нарезан на два PNG без потери прозрачности.
-- Отрисовка жилых блоков разделена на теневой/крышный слой и фасадный слой; окна больше не рисуются на горизонтальной плоскости крыши.
-- Отрисовка домов, деревьев, скамеек, NPC и Сергея упорядочена по глубине; деревья, перекрывающие фасады, пропускаются и не создают невидимых коллизий.
-- Переключение классического/смешанного/обновлённого стилей распространено на деревья главы 2.
-- Подвал оформлен отдельными бетонными, трубными, вентиляционными, электрическими и осветительными PNG-текстурами, созданными для проекта; сохранены дверь, скелет, вход и сюжетный переход.
-- Исправлено столкновение с металлической дверью подвала; существующие границы и крупные объекты не удалены.
-- Первая глава, её ресурсы, персонажи, красная Нива, диалоги, пасхалки и сюжетные переходы в этом обновлении не редактировались.
-- Бесплатные лицензии RedTramway и reodesuxz задокументированы; платный набор Backrooms Liminal Interiors не использовался.
+## 1.0-pre63 — правки главы 3, выбор глав части 2
+- Режим бога в главе 3: полёт двигал Никиту на причале вместо того героя, которым вы управляете. Исправлено.
+- Музыка в Майами: вместо пения птиц играет тема озера из части 1, у таверны слышна её музыка.
+- Ландшафт: сплошная мостовая заменена улицами вдоль террас и переулками к лестницам; между ними трава с садами (оливы, лимоны в кадках, лаванда, агавы, кусты, около 400 цветов и травинок). Пляж с волнистым краем и мокрым песком у воды, к смотровой ведёт грунтовая тропинка.
+- Автопроверка карты: убраны кусты на тропинке, лаванда в лестничном проходе, фонарь у подножия лестницы, агава внутри оливы. Все точки сюжета и побочных заданий достижимы.
+- Самолёт: сиденья и герои выше окна диалога, сиденья с подголовниками и подлокотниками.
+- Меню части 2: кнопка «ГЛАВЫ» — выбор глав, до которых вы дошли (админу — все).
+- Ночью в Майами играет трек автора «Athazagoraphobia» (`audio/part2/athazagoraphobia.mp3`). Промпт для новой бесшовной травы — в конце `docs/LOCATION_PROMPTS.md`.
+- В настройках звука новый пункт «Ночная музыка (часть 2, глава 1)»: Lonely Night или «Athazagoraphobia» — для спокойных ночных сцен главы 1.
 
-# Changelog
+## 1.0-pre64 — глава 3 длиннее: отель и ночь с отчимами
+- После заката хозяйка отеля находит номер. В отель можно войти (`src/part2-ch3-hotel.js`): лобби, столовая, коридор, три номера, кладовка, служебная комната. Мебель из атласов интерьеров главы 2.
+- Вечер: заселиться у стойки, разложить вещи, попить чаю, посмотреть футбол с Джони, лечь спать. Можно выйти в вечерний город и вернуться, Tab переключает Серёгу и Никиту.
+- Ночь: Награда снова прислал отчимов. Никита уводит их от спящих друзей: взять ключ у стойки, выйти через чёрный ход, добраться до лодки рыбака на причале.
+- Отчимы патрулируют с фонариками, иногда заглядывают в укрытия, слышат бег и идут на шум. Если отчим увидел, как вы прячетесь, он проверит именно это место. Отвлечь можно монетой (3 штуки), телевизором, приёмником, звонком на стойке, горшком герани, ящиком на рынке, музыкой в таверне.
+- Точки сохранения: вечер, ночь в отеле, побег по городу. Режим бога: N пропускает новые этапы.
+- Тест главы 3 проходит отель, прятки и побег.
 
-## 1.0-pre8.2 — полировка подъезда и третьего этажа
-- Исправлена геометрия подъездной лестницы: две лестничные секции Bitglow помещены в отдельный проём с площадкой, нижний марш оформлен перспективными ступенями и поручнями вместо плоской полосы.
-- Плитка подъезда и третьего этажа заменена на квадратный терраццо-пол с ровной сеткой швов и мелкими вкраплениями; рисунок больше не имитирует кирпичную кладку.
-- На третьем этаже оформлены отдельная ближняя стеновая полоса и передняя площадка, чтобы Сергей при появлении в точке (150, 455) стоял на полу, а не на текстуре стены.
-- Двери третьего этажа приведены к целочисленному масштабу 2x от исходных 32×48 пикселей атласа; сохранены исходные центры дверей и сюжетные точки взаимодействия.
-- Цветные поля финальной сцены сохранены: зелёные и золотистые ряды культур, грунтовая дорога и растительность остаются частью главы 2.
-- Новый пак не требуется: использованы уже подключённые Bitglow Pixel Interior LRK v1.1 и существующие природные текстуры проекта.
-- Изменения по-прежнему ограничены визуальными функциями главы 2, метаданными сборки и исправленной точкой появления из окна. Первая глава не изменялась.
+## 1.0-pre65 — сон «Закулисье» и новая трава
+- После побега от отчимов Никите снится сон (`src/part2-ch3-dream.js`), четыре этапа, каждый — точка сохранения:
+  - бесконечный коридор отеля: если что-то изменилось, поверни назад, если нет, иди дальше, пять раз подряд; десять видов странностей; за дверью дважды говорят друзья;
+  - бассейны: лабиринт из белой плитки с тёплой водой, к выходу ведёт звук капель и волна по воде; вдалеке стоит Руся и пропадает;
+  - зеркала: одно отражение из пяти живёт само по себе (замерло, путает стороны, опаздывает), войти нужно в него, три раунда;
+  - погоня: Награда идёт сзади, лампы за ним гаснут, на стенах надписи, путь перегорожен мебелью.
+- Текстуры автора: ковёр, обои, плитка, плитка под водой. Стыки убраны.
+- Новая трава автора во всех главах (улучшенный набор текстур), дикая и сухая трава сделаны из неё же. Старые файлы — `assets/world/old/`. Классический набор не менялся.
+- Звуки капли и разбитого зеркала — `tools/make-dream-sfx.js`. Эмбиент этапов временный: `p2_dream_*` в `src/assets.js`.
 
-## 1.0-pre2 — импорт выбранных наборов окружения
-- Импортированы игровые текстуры из *Free Pixel Top-down Forest and Village Tileset (16×16)*: земля, трава, дорожки, вода, деревья, кусты, цветы, камни, камыш, мост, заборы и декор первой главы.
-- Сохранены исходные дома первой главы (`roof_1`–`roof_3`), герои, красная Нива, сюжетные координаты, диалоги и пасхалки.
-- Импортированы городские текстуры из *Free Pixel Top-down Town Tileset (16×16)*: дорожное покрытие, тротуары, городские стены, окна, двери, козырьки магазинов, скамейки, деревья, фонари, урны и клумбы.
-- Визуально обновлены улицы, дворы, жилые фасады и магазины второй главы; координаты домов, подъездов и сюжетных точек не менялись.
-- Созданы игровые составные спрайты остановки, бельевой верёвки и водяного насоса из элементов выбранного художественного набора.
-- Исходные архивы сторонних наборов не включены в проект; включены только подготовленные для игры текстуры. Лицензии и страницы авторов указаны в `docs/CREDITS_AND_LICENSES.md`.
-- Пак специализированных советских фасадов и Backrooms для подвальной сцены в этом обновлении отсутствует: соответствующие архивы ещё не предоставлены, поэтому подвальная сцена осталась прежней.
+## 1.0-pre66 — без лагов во снах, краска на стенах
+- Лаги: бассейны во сне главы 3 рисовались 450 мс на кадр, теперь 18; глитчи-воспоминания в космосе главы 2 — 50 мс, теперь 27. Лабиринт рисуется один раз на свой холст, воспоминание — один раз за глитч, фильтры картинок хранятся готовыми (`p2Filtered`).
+- Надписи в погоне сна намалёваны краской: свой рукописный алфавит, потёки, брызги, буквы проступают, когда Никита подходит. Номера на дверях — латунные таблички (и в отеле).
+- Для работы: `tools/patch.js` (правки и выпуск версии), `audit.p2/at/sheet/perf/cut`, браузерные тесты идут в трёх браузерах сразу (~20 с вместо двух минут). CLAUDE.md и handoff сокращены, устройство глав — `docs/PART2_GUIDE.md`, старый журнал — в `docs/archive/`.
 
-## 0.9.1 — восстановлены пасхалки первой главы
-- Возвращено получение конфигурации из `chapters/chapter1/easter-eggs.js` в игровом runtime.
-- Восстановлены отрисовка и размещение голубых тонких шорт за ближайшим к озеру деревом.
-- Восстановлены отрисовка и размещение ирискового пирога с пластырем на мосту у арыка.
-- Обе пасхалки добавлены в осматриваемые объекты: рядом появляется подсказка `E`, при осмотре показывается авторское описание.
-- Остальные сцены, игровые координаты, персонажи, механики и ресурсы не менялись.
+## 1.0-pre67 — варианты эмбиента для сна
+- `tools/listen-dream.html` — страница, где можно послушать по пять вариантов на каждый этап сна «Закулисье» и скопировать выбор. Первый вариант каждого этапа сделан для игры (`tools/make-dream-ambient-ch3.js` → `audio/part2/own_*.wav`), остальные играют с OpenGameArt.
+- Локальный сервер отдаёт длину файлов и части: звуки повторяются без паузы.
 
-## 0.9 — модульная упаковка текущей альфа-сборки
-- Перенесены актуальные сцены и механики из сборки 0.8 в структуру проекта 0.9.
-- Вынесены CSS, HTML, карта ресурсов и исходные диалоги в отдельные файлы.
-- Удалено дублирование Base64-изображений и аудио из игрового runtime; используются исходные файлы ресурсов.
-- Содержимое игровых сцен и механики не перерабатывались.
+## 1.0-pre68 — эмбиент сна
+- Во сне «Закулисье» играют треки, которые выбрал автор: коридор — Echoes of the Past, бассейны — Heavenly Loop, зеркала — Awestruck (все isaiah658), погоня — Menacing Otherworld (Ruskerdax). Все CC0.
+- `tools/listen-dream.html` остаётся запасом музыки для следующих глав, выбранные треки помечены «в игре».
+- Браузерные тесты больше не зависают: вместо звуков им отдаётся короткая заглушка. Полный прогон ~15 с.
 
+## 1.0-pre69 — глава 4 части 2 «Чужие проступки»
+- Ссора на лавочке, потом Сергей ходит по застывшим воспоминаниям Руси, Джони и Абду и отмечает, что не сходится. Трещины показывают другую версию вечера, в конце память бьётся как стекло и время идёт назад.
+- За Никиту: найти во дворе тысячу сум и вернуть Абду. Сон в зимнем лесу: мороз, три костра, укрытия, Награда зовёт голосами друзей.
+- Кто поверил Никите, зависит от улик и разговоров и сохраняется для главы 5. Глава 3 теперь переходит в главу 4.
+- Выбранную реплику говорит тот, чей это выбор (раньше всегда Сергей). Все реплики главы — черновики, картинки леса — заглушки.
 
-## 0.8 — структурная миграция
+## 1.0-pre70 — дополнения к главе 4
+- Память самого Сергея в квартире: Никита его «не узнал». Когда она бьётся, за стеклом виден космос, где Награда переставляет людей, как кукол. Игрок узнаёт, зачем и как он меняет воспоминания и почему Сергей может их смотреть.
+- Лес длиннее: красное замёрзшее озеро (нельзя бежать и стоять, из-подо льда бьёт Награда) и погоня к дому по фонарям. Дом старый и деревянный, внутри тоже.
+- Руся и Джони говорят про сон и сообщение, на сборе Сергей рассказывает, что видел.
 
-- HTML-разметка вынесена в `index.html`.
-- Стили вынесены в `styles/game.css`.
-- Игровая логика вынесена в `src/main.js`.
-- Встроенные base64-ресурсы вынесены в `assets/` и `audio/`.
-- Диалоги первой главы вынесены в `chapters/chapter1/dialogues.js`.
-- Пасхалки первой главы вынесены в `chapters/chapter1/easter-eggs.js` и добавлены как осматриваемые игровые объекты.
-- Добавлены голубые тонкие шорты за ближайшим к озеру деревом и ирисковый пирог с пластырем на мосту у арыка.
-- Сюжет второй главы сохранён в `chapters/chapter2/story-outline.md` без преждевременной интеграции.
-- Название игры оставлено как заполняемый placeholder до получения официального названия от автора.
+## 1.0-pre71 — правки по замечаниям автора
+- Старая трава вернулась во все главы, новая осталась только в Майами.
+- Майами больше: новый квартал с двумя улицами, длинный пляж с баром, островок. Купаться можно во всём море. Мини-карта крупнее. Новые побочные: островок и ракушки.
+- У Награды свой вид и портрет, у Никиты, Сергея и Джони в главе 3 портреты в летней одежде.
+- Днём в махалле и у дома Никиты вместо пения птиц играет спокойная мелодия.
+- Красное озеро в главе 4 перерисовано: глубина, трещины, иней, пузыри, лунная дорожка, отражение Никиты, полыньи сливаются.
 
+## 1.0-pre72 — Награда от автора
+- Новые спрайты автора: обычный Награда в чёрном худи с чёрными глазами и каплями (главы 3 и 4) и жуткая форма в лесу, подо льдом и в погоне. Новые портреты в диалогах.
+- В темноте леса видно белое лицо Награды, во время охоты оно подсвечено красным. Новый крупный кадр, когда он ловит Никиту.
 
-## Ранний прототип главы 2
+## 1.0-pre73 — глава 5 части 2 «Двое», финал
+- Дом: микросон у двери, странности в комнатах, Награда за столом, реальность трескается, все падают в космос.
+- Битва в одиночку, четыре фазы: Награда переворачивает экран, бьёт полоской здоровья Никиты, кидает его в Майами, отель и лес, «удаляет сохранение» (настоящие сохранения не трогаются).
+- Битва вместе: поверившие друзья дают щит, скорость и лечение, Сергей раньше видит удары. Формы Награды от автора: сломанный глитчем, огромный.
+- Раскаяние: идти к Награде без оружия, честные ответы стирают его по частям. Три концовки: хорошая, плохая, странная.
+- Глава 4 теперь переходит в главу 5.
 
-- `chapters/chapter2/alpha.js` сохранён как вспомогательный визуальный блок-аут.
-- В текущей сборке его отдельная сцена не запускается: активный игровой сценарий главы 2 находится в `src/main.js`.
+## 1.0-pre74 — битва главы 5: вступление, ритм, лесная форма
+- Начало битвы повторяет видео автора: Никита перед часами, часы разбиваются, их становится двое, белая вспышка и названия. Играет «Time Paradox», атаки и картинка идут в такт.
+- Награда меняет облик прямо в бою: обычный, сломанный, лесной, лесной сломанный, огромный. Лесная форма спускается на пол и охотится рывками.
+- Сложнее: атаки быстрее и плотнее, предупреждения короче, урон выше, лечения меньше, фазы длиннее.
 
-## 1.0 preview build (visual/gameplay pass)
-- Expanded free-roam bounds in both chapters while preserving the established story landmarks and route.
-- Added additional benches, trees, shrubs, grass, wildflowers, reeds, sunflowers, mushrooms, and stones.
-- Added four-frame walking cycles for Sergey, Nikita, and Abdu using the existing character art; swimming animation remains separate.
-- Added more city blocks, benches, NPCs, planters, and courtyard greenery in Chapter 2.
-- The previously selected third-party tileset archives were not present in the uploaded project, so this build adds original supplementary nature art rather than claiming those external packs have been imported.
+## 1.0-pre75 — концовки главы 5 и титры
+- Хорошая: после лавочки звонит чужой телефон с сообщением для Награды, небо становится красным, летом идёт снег, папа предупреждает об угрозе.
+- Плохая: Сергей замечает, что у «Никиты» нет тени, Награда перематывает время и стирает ему память. Зеркало страшнее: гаснет свет, Никита каждый раз ближе.
+- Странная: Диана съедает кнопки и панели игры, а потом саму картинку.
+- Титры после любой концовки: кадры глав, музыка и авторы, герои с подписями.
 
+## 1.0-pre76 — аккаунты, лидерборд и последние правки
+- Перед первой главой игра спрашивает имя. Время считается по главам, без пауз и меню.
+- Лидерборд в обоих меню: вся игра, часть 1, часть 2 и список всех игроков с главами, временем, концовками и последним входом. Готово подключение к общей базе.
+- На паузе останавливаются вся музыка и все звуки, потом продолжаются с того же места.
+- Выбор глав части 2 открывается только паролем админа или кодом игрока. В нём теперь есть три концовки.
 
-## 1.0-pre1 — расширение мира и анимация
-- Размер исследуемого мира главы 1 увеличен до 3600×2600; главы 2 — до 3500×2450.
-- Добавлены боковые тропинки, лесные поляны и дополнительные зоны свободного исследования; ключевые места сюжета не перемещались.
-- Добавлены дополнительные скамейки в кишлаке и городском районе, а также кусты, высокая трава, цветы, подсолнухи, камыш, грибы, камни, опавшие листья и клумбы.
-- Расширена городская планировка второй главы: дополнительные пяти- и девятиэтажные дома, магазины, деревья, скамейки и жители.
-- Созданы 48 четырёхкадровых кадров ходьбы для Сергея, Никиты и Абду на основе уже используемых спрайтов.
-- Тени сдвинуты к уровню ступней, чтобы персонажи визуально стояли на земле, а не парили над ней.
-- Полная замена базовых текстур из ранее выбранных внешних наборов пока не выполнена: исходные архивы не были приложены.
+## 1.0-pre77 — костюмы фестиваля и портреты
+- Глава 2 части 2: настоящие спрайты костюмов вместо подкраски — Никита-банан, Сергей в стекловате, Абдугудбай-гангстер, Джони-гигачад. В окне диалога герои тоже в костюмах, Диана в бургере.
+- Глава 3 части 2: портреты хозяйки отеля, официанта, рыбака и продавца вместо фигурок в полный рост, чёткие летние портреты Никиты и Сергея.
 
-## 1.0-pre3 — переключаемые текстуры
-- Добавлен выбор визуальной темы прямо из главного меню и HUD.
-- Доступны классический стиль 0.9, смешанный стиль (новые покрытия + оригинальные деревья/кусты, выбран по умолчанию) и полный стиль 1.0.
-- Оригинальные текстуры 0.9 сохранены отдельным набором в `assets/world/classic/`.
-- Выбор темы запоминается в браузере и применяется без перезапуска игры.
-- Меню выбора доступно с титульного экрана и из HUD во время игры.
-- Исправлено состояние панели выбора тем, чтобы она корректно открывалась и закрывалась с клавиатуры и кнопок.
-- Сцены, маршруты, диалоги, персонажи и пасхалки не менялись.
+## 1.0-pre78 — спрайт Джони-гигачада от автора
+- Глава 2 части 2: в костюме Джони теперь рисунок автора, портрет в диалоге вырезан из него же.
 
-## 1.0-pre6 — 2026-11-28
-- Integrated Bitglow PixelInterior LRK and Bedroom atlases into Chapter 2 apartment scenes.
-- Added interior furnishing/floor/wall sprite rendering for Sergey’s and the neighbour’s apartments.
-- Preserved Chapter 1 and existing Chapter 2 story coordinates and scene transitions.
+## 1.0-pre79 — общая таблица лидеров
+- Лидерборд подключён к общей базе: имена, пройденные главы и время видят все игроки.
 
-## 1.0-pre8 — Chapter 2 gameplay and apartment pass
-- Added a Chapter 2 inventory opened with I and closed with I/ESC; item slots show names and descriptions, and the item model reserves a future `usable` flag without adding unrequested story uses.
-- Bottle pickup now creates one unique inventory entry; a separate optional apartment easter-egg badge can be collected. Duplicate pickups are rejected.
-- Chapter 2 inventory, unique pickups, bottle state and story flags are stored in a versioned localStorage save record and restored when Chapter 2 is entered again.
-- Kept the bottle speed modifier persistent for the Chapter 2 stage; it is no longer time-limited and survives scene changes/reloading.
-- Expanded the apartment and neighbour room using the supplied Bitglow furniture, bedroom, wardrobe and wall/floor atlas textures, with separate room/floor/wall/furniture draw passes.
-- Widened the apartment window interaction reach and adjusted the apartment boundary so the window remains reachable.
-- Added a fade transition to toast notifications.
-- Chapter 1 source files and gameplay code paths were not intentionally changed.
-- Chapter 2 story cards now fade in/out over 700 ms with a dimmed background; the central notification remains non-blocking beyond its existing story pause.
+## 1.0-pre80 — вход обязателен
+- Без имени играть нельзя: любая кнопка, ведущая в игру, сначала открывает окно входа. Кнопки «Без имени» больше нет.
 
-
-## 1.0-pre8.10 — Chapter 2 survival and poster easter egg
-
-- Added hunger and thirst meters to the Chapter 2 neighborhood. Hunger lasts about 12 minutes and thirst about 8 minutes from full.
-- Added 10 one-time food/water pickups across the neighborhood. E collects them; supplies restore the corresponding meter.
-- Low survival values slow Sergey down; reaching zero ends the run and offers a restart.
-- Survival values and collected supplies persist through scene changes and page reloads in the same browser tab/session. Timers pause indoors, during dialogue, inventory, sleep and cinematic transitions.
-- Added an interactive framed poster easter egg on the north-east five-storey building. Drop your image at `assets/chapter2/easter_eggs/user_poster.png`; the frame automatically uses it.
-- Chapter 1 dialogue and gameplay files remain untouched.
-
-
-## Обновление 1.0-pre9 — первая интеграция главы 3
-- Добавлена играбельная глава 3 с полями, заданиями, заводью, дачей, ночной сценой с Никитой, утренним сбором фруктов и автобусным финалом.
-- Вынесены предварительные диалоги в `chapters/chapter3/dialogues.js`.
-- Добавлены четыре необязательные точки исследования окраин.
-- Добавлен патруль хозяина сада и условие провала сбора фруктов.
-- Глава 1 и существующая логика главы 2 оставлены без переписывания.
-
-## 1.0-pre9.3 — отключена заставка главы 3
-- Полностью отключено центральное окно-заставка при запуске главы 3.
-- Глава 3 сразу показывает игровую сцену и цель задания; таймеры и скрытие заставки больше не участвуют в её запуске.
-- Для главы 2 сохранён показ её собственной заставки.
-
-## 1.0-pre10
-- Replaced temporary procedural Joni drawing with a multi-direction pixel sprite set.
-- Reworked Chapter 3 landscape with the existing Chapter 1/2 world textures and a much larger cotton field.
-- Moved the vegetable garden away from the cotton rows and scattered farm buildings, paths, orchard, and decorations more naturally.
-
-## 1.0-pre11 — Chapter 3 art and map rebuild
-- Imported all three user-provided farm/orchard packs intact, including bundled license/readme files.
-- Preserved all existing 0.9/classic world textures and the Classic / Mixed / Modern theme selector.
-- Expanded Chapter 3 to 7200×4800 with a huge cotton field, separate kitchen garden and distant orchard.
-- Integrated the bundled four-direction Joni sprite set into Chapter 3 and added a dedicated dialogue portrait from the included Joni artwork.
-- Increased the midnight knock delay to 24 seconds and the fruit-stealth window to 105 seconds.
-
-
-## 1.0-pre12 — Chapter 3 map and fieldwork rework
-- Replaced the oversized cotton plantation with a compact, fenced plot separated from the open foothill plain.
-- Rebuilt the surrounding plain with scattered trees, shrubs, flowers, small houses, paths, a kitchen garden, river and orchard.
-- Reworked Joni's on-map scale to read as a larger, broader character while retaining the supplied directional sprite set.
-- Added a pixel-art hand-plow sprite and a nine-row fieldwork task. The player must carry the plow and physically walk each furrow; progress is tracked row by row.
-- Rebuilt Joni's dacha with a pitched roof, chimney, windows, porch, fenced garden and bathhouse.
-
-## 1.0-pre14 — глава 3: исправления и переработка графики
-- Карта главы 3 собрана только из текстур глав 1–2: трава, дороги, озеро (заводь построена так же, как озеро главы 1), река в стиле арыка с мостом, деревья, кусты, цветы, подсолнухи, камни, камыши, заборы, дома, колодец, остановка. Ничего не рисуется «прямоугольниками» в коде. Тополя вдоль дорог взяты из главы 2.
-- Из фермерских паков оставлены только хлопок, фруктовые деревья, трактор и плуг: в главах 1–2 аналогов нет.
-- Интерьер дачи переделан: мебель вырезана из атласов главы 2 по точным границам спрайтов (раньше кровати и лампы резались пополам). Кухня, печка, обеденный стол, спальня с тремя кроватями, комод, шкаф, перегородка с проёмом, ночное освещение.
-- Джони внутри дома больше не «прилипает» к Сергею: он рисуется по своим координатам.
-- Сцена у окна: силуэт Никиты крупный и не закрыт рамой, есть стук и понятная подсказка. Ночью окно тёмное, у кроватей видно, кто спит.
-- Чёрные переходы удлинены до ~2,8 с (затемнение 1 с, пауза 0,7 с, проявление 1,1 с) и подписаны («Ночь», «Утро»...). Через затемнение теперь проходят все смены сцен главы 3.
-- Добавлены столкновения со стенами, мебелью, домами, заборами, деревьями и водой. Персонажи и объекты рисуются в правильном порядке по глубине.
-- Плуг теперь виден на земле, хозяин сада отображается вместе с радиусом обзора и таймером.
-- После финала главы 3 под карточкой больше не просвечивает карта главы 1.
-- Новую картинку дачи можно положить в `assets/chapter3/dacha/dacha_house.png`: она подхватится автоматически.
-- Для локального теста: `node .claude/serve.js`, затем откройте `http://localhost:8765/?dev`.
-- Исправлено: в главе 3 всплывающие уведомления («Ведро воды набрано» и др.) не исчезали.
-- Исправлена ходьба Сергея, Никиты и Абдугудбая: готовые кадры ходьбы были с дырами в ногах. Теперь шаг собирается из целого спрайта стоя (ноги поочерёдно поднимаются, сбоку расходятся), без дыр.
-- Джони при ходьбе больше не «дрожит»: его кадры разного размера теперь рисуются без растягивания, с опорой на ноги.
-- Главное меню переделано в мультяшном стиле: живой фон (небо, солнце, облака, птицы, холмы, тополя, едущий автобус со спящим Сергеем), светлая панель с крупными кнопками, управление спрятано под «Управление».
-- Заставка с автобусом нарисована заново в том же стиле: автобус подпрыгивает и пыхтит, небо переходит в закат, в конце автобус тормозит у таблички «КИШЛАК». Длительность — 8 с, кнопка «Пропустить» осталась.
-- Код разбит по файлам вместо одного `src/main.js`: `core.js`, `intro.js`, `chapter1.js`, `chapter2-world.js`, `chapter2-interiors.js`, `chapter3.js`, `boot.js`. Поведение игры не менялось, все три главы проверены после разбиения.
-- Добавлены `CLAUDE.md` (заметки о проекте для Claude) и три субагента в `.claude/agents/`: `game-tester`, `asset-integrator`, `story-writer`.
-- Старые QA-отчёты перенесены в `docs/archive/`.
-- Глава 2, квартиры: мебель была вырезана из атласов неправильно (лампа с куском второй лампы, «комод» из обрывков тумбочек, шкафчик пополам, мусор под картиной, лишняя полоска кухни). Всё вырезано по точным границам спрайтов. Диван больше не прячется под входной дверью, телевизор не лежит под дядей Стёпой, стол со стульями не налезает на книжный шкаф. Столкновения обновлены.
-- Глава 2, район: фасады панельных домов были в 1,48 раза шире своих участков и налезали друг на друга. Теперь между домами есть просветы.
-- Глава 1: камыши стояли посреди озера — теперь растут кольцом по берегу. Кусты больше не растут в арыке. Во время заплыва Сергей виден по плечи в воде, гребёт и проплывает под мостом, а не «идёт» по воде. Исправлен текст «Течение унесло Никиту» на «Сергея». Подсказка «Осмотреть» не появляется во время заплыва.
-- Интерфейс: уведомления опущены ниже полосок еды и воды и больше их не перекрывают. Крестик закрытия инвентаря стоит по центру кнопки.
-- Прохожие глав 1–2 («Бабушка», «Житель»), друзья Никиты и хозяин сада в главе 3 больше не серые прямоугольники. Это перекрашенные копии спрайтов героев (седые волосы, другая одежда): `assets/characters/townsfolk/`. Ходят с той же анимацией, что и герои.
-- У панельных домов главы 2 больше нет двойных дверей: с картинок фасадов стёрты маленькие встроенные двери (`*_nodoor.png`), осталась одна большая дверь подъезда в масштабе персонажей.
-- Поля в конце главы 2 перерисованы текстурами главы 1 (трава, земля, дорога) с рядами хлопка из главы 3 и подсолнухами между участками.
-
-## 1.0-pre15 — глава 4 «Дом Никиты»
-- Новая глава 4: Сергей возвращается в квартиру из главы 2 и засыпает → резкое пробуждение от звонка Руси → бассейн. В бассейне 6 забытых вещей-пасхалок (очки Абдугудбая и штаны мальчика в стрингах на дне 4-й дорожки, голубая шапка, бутылка дяди Стёпы, яблоко из сада, старый значок) и заплыв по 4-й дорожке. После — прощание с Русей, дорога домой, сон в стиле fogcore: пустая улица серых заброшенных домов в густом тумане и тень в чёрном балахоне в конце улицы. Резкое пробуждение, звонок Джони про шашлыки, все встречаются у бассейна.
-- Новый персонаж Руся: спрайт в 4 направлениях (`assets/characters/rusya_*.png`, на основе Никиты: белая рубашка, галстук, чёрные волосы с чёлкой) и пиксельный портрет из фото.
-- Диалоги главы 4 — черновые, в `chapters/chapter4/dialogues.js`.
-- Глава 4 доступна в выборе глав и кнопкой «Продолжить» после финала главы 3.
-- Спутники больше не телепортируются: в главе 3 Абдугудбай, Джони и Никита ходят за Сергеем по заводи и даче, а ночью сами идут от кроватей к столу; в главе 1 Абдугудбай уходит по дороге, в главе 2 ведёт Сергея по полю; Руся ходит рядом в главе 4.
-- Сон главы 4 больше не лагает: серая улица и туман рисуются один раз в отдельную картинку, а не перекрашиваются фильтром каждый кадр.
-- Во сне играет тихий меланхоличный эмбиент `audio/ch4_dream.wav` (временный, сгенерирован `tools/make-dream-ambient.js`). Свой трек — положить вместо этого файла или поменять путь `ch4_dream` в `src/assets.js`.
-- Стены и пол бассейна стали серо-голубыми с видимой плиткой и синей мозаичной полосой вместо сплошного белого.
-- Промпты для генерации спрайтов и портрета Руси: `docs/RUSYA_SPRITE_PROMPTS.md`.
-- Руся: подключены сгенерированные автором спрайты (4 направления) и портрет; серый фон вырезан, листы разрезаны по фигурам и уменьшены до размера остальных героев.
-
-## 1.0-pre16 — удлинение глав, часть 1 (глава 1)
-- План удлинения всех глав записан в `docs/LENGTHENING_PLAN.md`.
-- Глава 1: 12 страниц «Ниги» разбросаны по всей карте — во дворах кишлака, у лесопосадки, на берегу озера, за арыком, на дальних полянах и лесных тропах. Страницы слегка светятся, E — подобрать, счётчик в правом верхнем углу. Финальная карточка («Сергей дочитывает «Нигу»») появляется только когда собраны все страницы; если дойти до алмаза раньше, игра попросит найти оставшиеся.
-
-## 1.0-pre17 — удлинение глав, часть 2 (глава 2) и правки глав 3–4
-- Глава 2, поручения во дворе (`src/chapter2-quests.js`): донести бабушке сумки до её подъезда; найти рыжего кота Мурзика у магазинов и привести к хозяину (кот идёт следом); потрясти дерево, сбить мальчику мяч и вернуть его. За каждое поручение — еда и вода. Счётчик «Поручения 0/3 · Манга 0/6».
-- Глава 2, коллекция манги: 6 томов («Наруто», «Ван-Пис», «Атака титанов», «Тетрадь смерти», «Магическая битва», «Человек-бензопила») во дворе, в подъезде и на этаже; попадают в инвентарь.
-- Глава 2, тёмный подвал: видно только круг вокруг Сергея; у входа лежит фонарик (свет дальше), на стене рубильник включает лампы. Без фонарика к скелету не пройти. Металлическая дверь остаётся закрытой — она для главы 5.
-- У бабушки, жителя и мальчика в диалогах свои портреты (их спрайты).
-- Глава 3: после разговора у заводи все реально купаются — Сергей, Абдугудбай и Джони плавают по заводи (по плечи в воде, гребут), выйти можно у берега. За чаем все четверо сидят за столом; на столе чайник, стакан чая с паром у каждого и тарелка сладостей.
-- Глава 4: тень во сне — теперь человек в капюшоне: ноги, балахон до колен, плечи шире капюшона, рукава и пустота вместо лица.
-
-## 1.0-pre18 — удлинение глав, часть 3 (глава 3)
-- Хлопок: 10 коробочек вместо 5 по всему участку.
-- Вода: ведро набирается у колодца, его нужно донести до огорода и полить грядки (Сергей несёт ведро в руке).
-- Сад: 7 фруктов с разных деревьев, 150 секунд. Хозяин видит конусом перед собой (красный сектор), рядом замечает в любом случае; кроны деревьев закрывают обзор — за ними можно прятаться.
-- Побочные дела (`src/chapter3-extra.js`), счётчик «Сено · Рыба · Баня»:
-  - Сосед просит перенести 4 тюка сена со стога к себе во двор.
-  - Рыбалка у заводи: заброс по E, ждать, пока поплавок нырнёт, и успеть нажать E; 3 рыбы.
-  - Баня (вечером на даче): деревянная парилка с тёплым светом, полками, печкой-каменкой, ведром с ковшом, берёзовыми вениками и банными шапками; Абдугудбай, Джони и Сергей сидят в шапках, Джони машет веником. Нужно продержаться 35 секунд: жар растёт, а вдох пробелом в момент, когда метка в зелёной зоне, сбивает жар; не вовремя — кашель и жарче. Перегрелся — Сергей выбегает, можно попробовать снова.
-
-## 1.0-pre19 — удлинение глав, часть 4 (глава 4) и сон в кровати
-- Сон в кровати (главы 2, 3, 4): Сергей ложится в кровать — на подушке видна голова, тело под одеялом, «Zzz». Просыпаясь, он сначала садится в кровати (ноги под одеялом), а потом встаёт. В главе 4 он сидит в кровати во время телефонных звонков. В главе 3 Абдугудбай и Джони ночью тоже лежат в своих кроватях.
-- Глава 4, раздевалка (`src/chapter4-extra.js`): дверь слева в зале бассейна. Шкафчики 1–8, скамейки, душевые. Шкафчик №4 — Сергея, он заперт; ключ лежит под трибуной в зале. Без переодевания Руся не пускает в воду.
-- Глава 4: 10 пасхалок вместо 6 — добавлены очки Джони (у лесенки), том манги (на скамейке в раздевалке), синие шорты (в душевой) и гавайская рубашка (в шкафчике №4).
-- Глава 4: заплыв по 4-й дорожке — гонка с Русей по 5-й. Нырок за вещью на дне отнимает время; если Руся приплыл первым — можно попробовать снова.
-- Глава 4, сон: темнота и фонарик — луч светит туда, куда смотрит Сергей; заряд садится, по улице разбросаны 6 батареек (мерцают в темноте). Без заряда виден лишь маленький круг и Сергей идёт медленнее. Две развилки: забор делит дорогу на две полосы, таблички «ДОМОЙ →» и «ТУПИК» видны только в луче; тупик в тумане возвращает к началу развилки. По дороге тень в капюшоне трижды мелькает впереди и исчезает.
-
-## 1.0-pre20 — выбор реплик Сергея
-- Новая механика: в диалогах Сергей выбирает, что ответить (кнопки; клавиши 1–3, ↑/↓, Enter или мышь). Решения и отношение персонажей сохраняются в браузере и переживают перезагрузку; «Начать поездку» начинает с чистого листа.
-- Реплики по условию `[if ...]` — диалоги могут меняться в зависимости от прошлых решений.
-- Демо-выборы во всех главах: алмаз (гл. 1), остаться у Никиты и обещание скелету (гл. 2), шутка Никиты за чаем и сад (гл. 3), рассказать ли друзьям про сон (гл. 4).
-- В карточке конца главы 4 — список решений Сергея.
-- Формат для автора: `docs/DIALOGUE_CHOICES.md`.
-
-## 1.0-pre21 — концовки и глава 5 (хорошая концовка)
-- В каждом выборе ровно два варианта; каждый ведёт к хорошей (`end+1`) или плохой (`end-1`) концовке. `storyEnding()` решает, по какой ветке пойдёт глава 5.
-- Глава 5, хорошая концовка (`src/chapter5.js`, черновые диалоги `chapters/chapter5/dialogues.js`):
-  - Дача Джони: мини-игра «Шашлык» — 4 шампура, у каждого две стороны, переворачивать (1–4) в зелёной зоне, снимать, когда обе стороны золотистые; вспышки углей ускоряют жарку; нужно 3 хороших из 4.
-  - Ужин в доме: все за столом, место Никиты пустое с нетронутой тарелкой; замечает это только Сергей.
-  - Купание в заводи и баня (мини-игра с дыханием), друзья ходят следом.
-  - Вечер: все расходятся, Сергей дома у окна (вид на ночной двор, мысли), ложится спать.
-  - Ночью — удар по металлу и скрип железной двери (звуки синтезированы), Сергей садится в кровати и встаёт.
-  - Тёмный подъезд: фонарик и запасные батарейки с полки; подвал — рубильник не работает, скелет отвечает по-разному в зависимости от обещания из главы 2; железная дверь открыта.
-  - Заброшенный подвал: облупившаяся краска на полу, паутина, пыль, голые тёмные стены. Никита лежит на деревянном столе.
-  - Шаги — нужно успеть спрятаться за ящиками; тень заходит, смотрит на Никиту и уходит; звонок друзьям; тень возвращается и говорит с Сергеем; дверь слетает с петель — Джони, Абдугудбай и Руся.
-  - Битва: светить фонарём на тень (урон, сильнее во время оглушения), уворачиваться от тёмных сгустков (3 попадания — бой заново), друзья по очереди атакуют и оглушают.
-  - Под капюшоном — Никита, хотя настоящий Никита лежит на столе. Финальная карточка со списком решений.
-- Плохая концовка: пока карточка-заглушка (сюжет пишется) с кнопкой «Пройти хорошую (тест)».
-- Глава 5 в выборе глав и кнопкой «Продолжить» после главы 4.
-
-## 1.0-pre22 — новая битва с тенью
-- Битва вынесена в `src/chapter5-battle.js` и переделана: три фазы (полоса здоровья с отметками 66% и 33%), смена фазы с тряской и надписью.
-  - Фаза 1: залпы тёмных сгустков веером; рывок — сначала красная линия-предупреждение, потом тень проносится по ней.
-  - Фаза 2: + лужи тьмы (фиолетовые круги под ногами, через секунду из них бьют шипы), спираль из сгустков; тень перестаёт подолгу стоять в луче — уходит в дым и появляется в другом месте.
-  - Фаза 3: + двойники (свет фонаря их развеивает, урон получает только настоящая тень), «свет гаснет» — фонарь на пару секунд не работает, сгустки летят из темноты.
-- У Сергея новое действие: ПРОБЕЛ — яркая вспышка (перезарядка 6 с): сжигает сгустки рядом, оглушает тень и развеивает двойников. 4 жизни, при поражении бой начинается заново без повторного диалога.
-- Друзья по очереди помогают: подбегают, бьют и ненадолго оглушают тень.
-- Места под звуки главы 5: `audio/ch5_boss`, `audio/ch5_basement`, `audio/ch5_door` (.mp3 или .ogg). Пока файлов нет, играют прежние треки и синтезированный скрип двери.
-
-## 1.0-pre23 — концовки, «Другая концовка» и личный код игрока
-- Игра навсегда запоминает пройденные концовки на этом устройстве (новая игра их не сбрасывает). В меню — «Концовки: N/2».
-- После первой концовки в меню и в финальной карточке появляется кнопка «Другая концовка»: глава 5 сразу запускается по противоположной ветке.
-- Личный код для выбора глав: выдаётся после прохождения любой концовки (в финальной карточке и в меню), вводится в «Главы». Код вычисляется из случайного идентификатора устройства, поэтому у другого игрока тот же код не сработает («Этот код не подходит для этого устройства»). Пароль разработчика продолжает работать.
-- Из карточки хорошей концовки убрано «ответ — в плохой концовке»; финальную сцену допишет автор (сейчас помечено как «в работе»).
-- Панель меню прокручивается, если окно маленькое.
-
-## 1.0-pre24 — проверка хитбоксов и визуальных багов во всех главах
-- Столкновения в главах 1–2 теперь считаются по ногам персонажа (как в главах 3–5), а мир сортируется по глубине по той же линии. Сергей подходит вплотную к домам, магазинам и мебели, а не упирается в невидимую стену в ~50 px от них, и может заходить за деревья, столы и кровати.
-- Глава 1: хитбоксы у колодца, лавочки, колонки и фонаря (раньше сквозь них можно было пройти); у деревьев твёрдый только ствол, а крона, за которой стоит персонаж, становится полупрозрачной. Дедушка больше не стоит внутри колодца.
-- Глава 2, квартира Сергея: можно было зайти на кухонный гарнитур и холодильник, пройти сквозь торшеры и входную дверь, а снизу встать на стену. Исправлено: у каждой вещи свой хитбокс по основанию, дядя Стёпа на полу тоже твёрдый.
-- Глава 2, квартира соседей: хитбоксы дивана, стульев, стола и шкафа совпадают с картинкой; сквозь Никиту и его друзей больше не пройти.
-- Глава 2, подъезд и 3-й этаж: Сергей мог ходить по задней стене (до самого потолка) и сквозь стенку с дверями 44/45. Теперь пол ограничен, а между коридорами есть проход в стене. Заметки «Окно подъезда» и «Почтовые ящики» перенесены туда, где до них можно дотянуться.
-- Глава 3, дом на даче: твёрдые стулья вокруг стола, Сергей подходит ближе к кухне и не заходит на нижнюю стену; столбы бельевой верёвки во дворе твёрдые.
-- Глава 4: скамейки и фонари у бассейна твёрдые; в раздевалке нельзя встать на нижнюю стену (кроме выхода).
-- Автоматическая проверка: все точки взаимодействия во всех сценах глав 1–5 (страницы, припасы, двери, задания, манга, яйца, батарейки, кровать, окно, полка с фонариком, стол в подвале и т. д.) достижимы из мест появления.
-
-## 1.0-pre25 — плохая концовка, финал хорошей концовки, финальная глава
-- **Плохая концовка главы 5** (новый файл `src/chapter5-bad.js`, диалоги — черновые, ключи `bad…` в `chapters/chapter5/dialogues.js`):
-  - друзья приезжают на дачу без Никиты → игра переключается на Никиту: он идёт по улице первой главы, думает о том, как с ним обращались, садится в автобус;
-  - поездка на автобусе (мысли Никиты) → город: сильный ветер сдувает Никиту влево, очень густой туман;
-  - в подъезде Никита встречает родного отца (новый персонаж), потом слышит грохот из подвала и спускается;
-  - в дальней комнате подвала человек в капюшоне снимает капюшон — это отец. Никита отказывается уйти к нему, отец запирает его и наделяет силой: у Никиты чёрные глаза и красные рога (`assets/characters/nikita_demon_*.png`, сделаны из его обычных спрайтов);
-  - ужин на даче: Никита выбивает окно и забирает Русю;
-  - **оборона дома**: E — заколотить дверь или окно (до 3 досок), ПРОБЕЛ — оттолкнуть Никиту от проёма. Нужно продержаться ~50 с, пока Джони приходит в себя. Если Никита ворвётся раньше — попытка начинается заново. Когда Джони готов, Никита врывается, и Джони вырубает его одним ударом — Никита снова обычный;
-  - появляется отец → **бой в духе пацифистского финала**: звёздная пустота, радужные звёзды, голубые кольца, лучи с предупреждением, молнии. 5 сердец, атаковать нельзя — только уворачиваться. После каждой из трёх фаз — E «поговорить», после третьего разговора отец уходит;
-  - финал: закрытая дверь, звук двери и песня, карточка «Плохая концовка» с личным кодом.
-- **Хорошая концовка**: после снятия капюшона маска Никиты осыпается кусками — под ней родной отец Никиты. Настоящий Никита встаёт со стола, отец рассказывает, почему ушёл (диалог `fatherReveal`, черновик).
-- **Финальная глава** (`src/chapter6.js`, диалоги `chapters/chapter6/dialogues.js`): открывается после обеих концовок (кнопка «★ Финальная глава» в меню и на карточке концовки). Друзья на лавочке в деревне из первой главы, разговор и намёк на продолжение (черновик).
-- В «Главах» появились пункты «Глава 5 · Плохая концовка» и «Финальная глава».
-- Места под файлы (подхватываются сами, пока их нет — играют запасные треки/спрайты):
-  - `audio/ch5_bad_boss.mp3|ogg` — музыка боя с отцом; `audio/ch5_bad_song.mp3|ogg` — песня в конце плохой концовки;
-  - `assets/characters/father_front.png`, `_back`, `_left`, `_right`, `_portrait` — спрайт отца Никиты (сейчас временно нарисован жителем `villager_b`).
-
-## 1.0-pre26 — исправления плохой концовки и спрайт отца
-- В подъезде первая реплика незнакомца («???: Никита? Это ты?») показывалась как выбор ответа Сергея: строка начиналась со знака «?». Теперь вариант выбора — это только «? » (знак вопроса и пробел), а незнакомые говорящие названы «Незнакомец» и «Голос из темноты». До конца разговора над отцом написано «НЕЗНАКОМЕЦ».
-- В подвале после снятия капюшона экран оставался белёсым весь диалог: вспышка теперь гаснет по времени, даже пока открыт диалог.
-- На даче во время обороны Сергей появлялся внутри перегородки и не мог двигаться — перенесён на свободное место; проверено, что он дотягивается до всех окон и двери.
-- Доски на боковых окнах больше не торчат из стены; подсказка снизу (её закрывала панель управления) заменена на таймер «ПРОБЕЛ через N» над Сергеем.
-- Полноценный спрайт отца Никиты (`assets/characters/father_*.png`, 4 стороны и портрет): лысый, с короткой бородой, в тёмной куртке; сделан на основе тела Джони, но с другим лицом и одеждой.
-
-## 1.0-pre27 — новый спрайт отца Никиты
-- Подключены сгенерированные автором спрайты отца (спереди, сзади, сбоку) и портрет. Нарисованная «клетка прозрачности» из JPG убрана, лист разрезан на стороны; вид влево — зеркало вида вправо. Исходники лежат в `.claude/in/`.
-
-## 1.0-pre28 — музыка для боёв главы 5
-- Бой с тенью (хорошая концовка): «Dark Forces (Loop)» (CC0) вместо военного трека из главы 2.
-- Бой с отцом (плохая концовка): «Final Stand» (CC0), музыка меняется по фазам — фаза 1, тяжёлые барабаны, финал; во время разговоров между фазами играет фортепианная часть.
-- Источники и лицензии: `audio/CREDITS.md`. Песню у закрытой двери автор поставит сам (`audio/ch5_bad_song.mp3` или `.ogg`).
-
-## 1.0-pre29 — исправления главы 5
-- Музыка: во время обороны дачи и нокаута Никиты больше не играет военная тема из главы 2 — там теперь тёмный трек «Dark Forces». Военная тема убрана и из запасных вариантов обоих боёв.
-- Черновик плохой концовки: Никита больше не говорит, что отец ему снился (сон видел Сергей).
-- Стол в дальней комнате подвала выглядел красным (у спрайта из атласа красная передняя стенка) — теперь он старый, серо-коричневый.
-- Хорошая концовка: после того как маска осыпается, Сергей, отец и Никита стоят рядом, а не друг на друге.
-
-## 1.0-pre30 — скамейка в финале и место под звук двери
-- Финальная глава: Сергей и Никита на скамейке больше не обрезаны по грудь и не сидят на колодце — видно, как они сидят, с согнутыми ногами.
-- Звук закрытия двери в конце плохой концовки: положите `audio/ch5_door_close.mp3` (или `.ogg`). Пока файла нет, звучит синтезированный удар.
-
-## 1.0-pre31 — старый проект в меню
-- В главном меню кнопка «★ Старый проект»: открывает прежний проект автора (https://coolkoshar1k.github.io/world-of-gays/) в новой вкладке.
-
-## 1.0-pre32 — звук двери
-- Подключён звук закрытия двери автора (`audio/ch5_door_close.mp3`, 6,7 с). Песня в конце плохой концовки начинается после него, карточка концовки — позже.
-
-## 1.0-pre33 — подготовка к GitHub и тесты
-- Тесты без зависимостей:
-  - `node tests/run.js` — синтаксис всех JS, порядок скриптов в index.html, что каждый файл из `src/assets.js` и из кода существует, имена атласов, формат диалогов (ровно два варианта в выборе, эффекты, условия, «?» без пробела), что каждый вызванный в коде диалог существует, что `.gitignore` отсекает лишнее;
-  - `node tests/run-browser.js` — в headless Chrome/Edge: загрузка всех текстур, запуск всех глав (1–5, плохая концовка, финал), хитбоксы — достижимость всех точек взаимодействия во всех сценах, обе концовки и финальная глава от начала до карточки, удержание обороны дачи ботом, формат личного кода. Сохранения игрока тесты не меняют.
-  - На GitHub тесты запускаются сами (`.github/workflows/tests.yml`).
-- Найденный тестами баг: при запуске главы время анимаций могло пойти назад (кадр с меткой раньше старта), и в главе 5 дым мангала получал отрицательный радиус — кадр падал с ошибкой. Шаг времени теперь не бывает отрицательным.
-- `.gitignore`: не выкладываются `.claude/` (скриншоты, исходники, локальные настройки) и сырые паки `assets/chapter3/farm_packs/` (их лицензии не разрешают выкладывать файлы паков).
-- Тестовый сервер и помощник перенесены в `tools/` (`node tools/serve.js`), добавлен `package.json` с командами `npm start`, `npm test`, `npm run test:browser`.
-- Документация: новый `README.md`, путеводитель по коду `docs/CODE_GUIDE.md`, инструкция по выкладке `docs/PUBLISHING.md`; старый README перенесён в `docs/archive/README_old.md`.
-
-## 1.0-pre34 — наборы музыки во всех главах, название игры
-- Переключатель «Набор музыки» (меню → Звук) теперь работает не только в главе 2, но и в главах 3–6:
-  - «Альтернативный набор» — прежние треки;
-  - «Мои оригинальные треки» — 6 новых (CC0, OpenGameArt): дача и поля, бассейн, квартира, улица у бассейна, сон, подвал. Источники — `audio/CREDITS.md`.
-- Исправлено: в главе 3 музыка вообще не обновлялась (оставалась от главы 2) — у главы 3 теперь своя музыка.
-- Выбор трека вынесен в `musicFileFor(key)` (`src/core.js`); браузерный тест проверяет, что наборы различаются в каждой главе.
-- Название игры «Стриптизер Никита» — в README и заметках.
-
-## 1.0-pre35 — замена трёх треков
-- В наборе «Мои оригинальные треки» (главы 3–6) заменены три трека на треки Juhani Junkala (CC0): дача и поля — «Summer Memories», бассейн — «Sunshine Coast», квартира — «A Place I Call Home».
-
-## 1.0-pre36 — телефоны и ещё две замены треков
-- **Телефоны и планшеты** (`src/mobile.js`, стили в конце `styles/game.css`):
-  - вертикально — экран «Поверните телефон горизонтально»; при старте игры с телефона — полный экран и горизонтальная ориентация (где браузер позволяет; iPhone Safari полный экран для страниц не поддерживает);
-  - управление: плавающий джойстик под левым пальцем (8 направлений), справа кнопка E (действие, в диалоге — «далее» и подтверждение выбора) и кнопка ␣ (пробел: баня, вспышка, оттолкнуть Никиту); у мангала — кнопки 1–4 справа; окно диалога листается касанием;
-  - на низком экране ужаты верхняя панель (кнопки «Текстуры» и «Диалоги» на телефоне скрыты), диалог, меню, выбор главы, карточки концовок; страница не прокручивается и не масштабируется пальцами, нет выделения текста и «долгого нажатия»;
-  - старые четыре стрелки убраны; `?touch` в адресе включает сенсорный режим на компьютере для проверки;
-  - браузерный тест проверяет джойстик и кнопку E.
-- Набор «Мои оригинальные треки»: дача и поля — «Sunset Plains» (Yoiyami, акустическая гитара), бассейн — «vintage hawaii» (Tarush Singhal, укулеле). Квартира — по-прежнему «A Place I Call Home».
-
-## 1.0-pre37 — звуки вместо музыки на даче, в полях и в бассейне
-- Набор «Мои оригинальные треки»: на даче, в полях и в финальной главе вместо музыки звучит природа (птицы, `birds_ambience.mp3`), в бассейне — звуки бассейна.
-- Звук бассейна (`audio/new_pool_ambience.wav`, 40 с, бесшовная петля) сгенерирован скриптом `tools/make-pool-ambience.js`: плеск воды у бортика, гребки пловцов, всплески, далёкие голоса и эхо большого зала. Чужих записей нет, лицензий не нужно. Скачанные треки «Sunset Plains» и «vintage hawaii» удалены.
-
-## 1.0-pre38 — звук поля, спокойный бассейн, без черновых пометок
-- Набор «Мои оригинальные треки», глава 3: в полях и в саду соседа — звук поля, присланный автором (`audio/new_fields_ambience.mp3`); на даче — по-прежнему птицы.
-- Звук бассейна перегенерирован спокойнее: ровный плеск воды, меньше гребков и всплесков, тише голоса и эхо, общая громкость ниже.
-- С карточек хорошей и плохой концовок и финальной главы убрана пометка «(Текст финала — черновой, автор допишет.)»; обновлены устаревшие комментарии «черновик» в файлах диалогов.
-
-## 1.0-pre39 — звуки больше не накладываются
-- В бассейне (набор «Мои оригинальные треки») одновременно играли звук бассейна и фон «река» — теперь поверх звуковых фонов (бассейн, птицы, поле, ветер) «река» не добавляется (`musicIsAmbience()` в `src/core.js`).
-- Фон «река» больше не остаётся играть, если перейти в главу 2 (например, из бассейна через «Главы»).
-- Звуки главы 2 (город, подъезд, квартира, подвал) выключаются при переходе в любую главу через «Главы», в том числе в главу 1.
-- Конец плохой концовки: если есть звук закрытия двери автора, синтезированный скрип перед ним не играет.
-- Новый браузерный тест проверяет, что звучит в бассейне и после переходов между главами.
-
-## 1.0-pre40 — трек бассейна от автора
-- Набор «Мои оригинальные треки», бассейн: «Бутырка — Запахло весной (Gachi Remix)», ремикс datezrealboi (`audio/new_pool_music.mp3`). Сгенерированный звук бассейна убран (генератор `tools/make-pool-ambience.js` остался).
-
-## 1.0-pre41 — трек бассейна только локально
-- `audio/new_pool_music.mp3` (ремикс чужой песни) добавлен в `.gitignore` и не попадёт на GitHub.
-- Если этого файла нет, игра сама убирает его из списка музыки и в бассейне играет обычный трек (`src/core.js`, проверка при запуске).
-- Тесты считают файлы из `.gitignore` необязательными: на GitHub (без файла) и локально (с файлом) проходят оба набора.
-
-## 1.0-pre42 — диалоги автора
-- Возвращены диалоги автора (главы 2, 3, 5), сохранённые в редакторе.
-- Убраны остатки черновых пометок: «(черновик)» в комментариях главы 5; в инвентаре главы 2 скрыта неработающая кнопка «Использовать» (ни один предмет не используется) с сообщением «появится в будущем обновлении».
+## 1.0-pre81 — игра на телефоне
+- На телефоне появились кнопка «БЕГ» и четыре стрелки для ритм-игры фестиваля: раньше часть 2 там нельзя было пройти.
+- Реплики «Системы» занимают всё окно, а не узкую колонку на месте портрета.
+- Меню и окна части 2 помещаются на низком экране, кнопка рывка в битве не закрывает поле, подсказки называют кнопки на экране.
+- Диалоги всех глав части 2 написал автор.
