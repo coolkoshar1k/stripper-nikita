@@ -126,9 +126,51 @@ function p25EndingOver(){
 
 // ---------- credits ----------
 const P25C_SHOTS=[['1a','ГЛАВА 1','Ночное приключение'],['1b','ГЛАВА 1','Главное — не скрипеть'],['2a','ГЛАВА 2','Фестиваль'],['2b','ГЛАВА 2','Космос'],['3a','ГЛАВА 3','Майами'],['3b','ГЛАВА 3','Закулисье'],['4a','ГЛАВА 4','Чужие проступки'],['4b','ГЛАВА 4','Лес'],['5a','ГЛАВА 5','Двое']];
-// names of people are written by the author; until then only the roles are here
-const P25C_TEXT=['*СТРИПТИЗЕР НИКИТА','Часть 2','','*СЮЖЕТ, ИДЕИ И ДИАЛОГИ','Автор игры','','*КОД','Claude','','*СПРАЙТЫ','Автор игры и Gemini','SpriteCook','','*УЛИЦЫ МАХАЛЛИ','© участники OpenStreetMap','','*МУЗЫКА','Lonely Night, Space Arp — Centurion_of_war','Project Utopia, My Street — congusbongus','Echoes of the Past — isaiah658','Heavenly Loop, Awestruck — isaiah658','Menacing Otherworld — Ruskerdax','Time Paradox — автор ищется','','*ОТДЕЛЬНОЕ СПАСИБО','Всем, кто поверил Никите'];
-const P25C_CAST=[['nikita','НИКИТА','Извинился. Четыре раза.'],['sergey','СЕРГЕЙ','До сих пор должен 500 сум.'],['joni','ДЖОНИ','Занял два кресла и в титрах.'],['rusya','РУСЯ','Больше не открывает незнакомые сообщения.'],['abdu','АБДУГУДБАЙ','Вернулся на поле. С тысячей.'],['diana','ДИАНА','Ждёт кафе.'],['serebrita','СЕРЕБРИТА','Чайник всё ещё на плите.'],['stepfathers','ОТЧИМЫ','Получили неверный адрес. Снова.'],['father','ПАПА','Держал дверь, сколько мог.'],['nagrada','НАГРАДА','Он был тут всё это время.']];
+// ТЕКСТ ТИТРОВ, одна строка = одна строка на экране. Звёздочка в начале: жёлтый заголовок. Пустые кавычки: отступ. Кавычки и запятые не трогать.
+const P25C_TEXT=[
+ '*СТРИПТИЗЕР НИКИТА',
+ 'Часть 2',
+ '',
+ '*СЮЖЕТ, ИДЕИ И ДИАЛОГИ',
+ 'Автор игры',
+ 'Джонатан',
+ 'Сергей',
+ '*КОД',
+ 'Claude',
+ 'и чутка автор',
+ '*СПРАЙТЫ',
+ 'Автор игры и Gemini',
+ 'SpriteCook',
+ '',
+ '*УЛИЦЫ МАХАЛЛИ',
+ '© участники OpenStreetMap',
+ '',
+ '*МУЗЫКА',
+ 'Lonely Night, Space Arp — Centurion_of_war',
+ 'Project Utopia, My Street — congusbongus',
+ 'Echoes of the Past — isaiah658',
+ 'Heavenly Loop, Awestruck — isaiah658',
+ 'Menacing Otherworld — Ruskerdax',
+ 'Time Paradox — автор ищется',
+ '',
+ '*ОТДЕЛЬНОЕ СПАСИБО',
+ 'Джони за 2 главу, Сергею за 4-5 главы 1 части, а также Руслану',
+];
+// a line longer than 38 letters goes on in the next one, so any text fits the column
+const P25C_LINES=P25C_TEXT.flatMap(s=>{const o=[''];for(const w of s.split(' ')){const l=o[o.length-1];if(l&&(l+' '+w).length>38)o.push(w);else o[o.length-1]=l?l+' '+w:w;}return o;});
+// ГЕРОИ В ТИТРАХ: [картинка (не менять), имя, подпись]
+const P25C_CAST=[
+ ['nikita','НИКИТА','Извинился. Четыре раза. Туз порван в хлам'],
+ ['sergey','СЕРГЕЙ','До сих пор должен 500 сум. Собакоед'],
+ ['joni','ДЖОНИ','Занял два кресла и в титрах. Русских матов знает меньше чем Узбекских. Амингискискаман уже как гимн'],
+ ['rusya','РУСЯ','Как обычно. Теперь относится к Никите иначе'],
+ ['abdu','АБДУГУДБАЙ','Вернулся на поле. С тысячей. Чмо по факту'],
+ ['diana','ДИАНА','Ждёт кафе.'],
+ ['serebrita','СЕРЕБРИТА','Просто легенда Никиты, Златика так и не встретил.'],
+ ['stepfathers','ОТЧИМЫ','Получили неверный адрес. Снова.'],
+ ['father','ПАПА','Держал дверь, сколько мог.'],
+ ['nagrada','НАГРАДА','Он был тут всё это время. И будет'],
+];
 const P25C_A=46,P25C_ONE=3.4; // seconds of the first part, seconds for every hero
 function p25cStart(){p25.timers=[];p25.scene='credits';p25.step='credits';p25.red=0;p25.shake=0;p2.night=0;p25bHud('hide');p25HudBack();p25.cut={type:'credits',t:0};}
 const p25cMusic=()=>p25.ending==='bad'?'p2_athazagoraphobia':'p2_space_violin';
@@ -141,12 +183,12 @@ function p25cDraw(){
  if(t<P25C_A){
   const n=P25C_SHOTS.length,one=P25C_A/n,i=Math.min(n-1,Math.floor(t/one)),k=t/one-i,[id,ch,name]=P25C_SHOTS[i],im=P2_IMG['cr_'+id],a=Math.min(1,k*6,(1-k)*6),x=40,y=118,w=500,h=312;
   ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate((i%2?1:-1)*.014);ctx.globalAlpha=a;ctx.fillStyle='#f3ead6';ctx.fillRect(-w/2-10,-h/2-10,w+20,h+58);if(p2ImgOk(im)){const z=1.03+k*.1,dx=(i%2?1:-1)*k*14;ctx.save();ctx.beginPath();ctx.rect(-w/2,-h/2,w,h);ctx.clip();ctx.drawImage(im,-w*z/2+dx,-h*z/2,w*z,h*z);ctx.restore();}ctx.fillStyle='#3a2a1f';ctx.font='900 14px '+F;ctx.fillText(ch+' · '+name,0,h/2+30);ctx.restore();
-  const X=770,L=30,Y=H+30-(t/P25C_A)*(P25C_TEXT.length*L+H+20);ctx.save();ctx.beginPath();ctx.rect(570,30,W-570,H-60);ctx.clip();P25C_TEXT.forEach((s,q)=>{const y=Y+q*L;if(!s||y<0||y>H+20)return;const hd=s[0]==='*';ctx.globalAlpha=clamp(Math.min(y-40,H-40-y)/60,0,1);ctx.font=(q===0?'900 24px ':hd?'900 13px ':'700 16px ')+F;ctx.fillStyle=hd?'#ffd97a':'#f2eefc';ctx.fillText(hd?s.slice(1):s,X,y);});ctx.restore();
+  const X=770,L=30,Y=H+30-(t/P25C_A)*(P25C_LINES.length*L+H+20);ctx.save();ctx.beginPath();ctx.rect(570,30,W-570,H-60);ctx.clip();P25C_LINES.forEach((s,q)=>{const y=Y+q*L;if(!s||y<0||y>H+20)return;const hd=s[0]==='*';ctx.globalAlpha=clamp(Math.min(y-40,H-40-y)/60,0,1);ctx.font=(q===0?'900 24px ':hd?'900 13px ':'700 16px ')+F;ctx.fillStyle=hd?'#ffd97a':'#f2eefc';ctx.fillText(hd?s.slice(1):s,X,y);});ctx.restore();
  }else{
   const T=t-P25C_A,i=Math.floor(T/P25C_ONE);if(i<P25C_CAST.length){const [k,name,cap]=P25C_CAST[i],q=T/P25C_ONE-i,a=Math.min(1,q*7,(1-q)*7),x=480+Math.pow(1-clamp(q*3,0,1),2)*420-Math.pow(clamp(q*3-2,0,1),2)*420,moving=q<.3||q>.7,dir=moving?'left':'down';
    const g=ctx.createRadialGradient(480,392,10,480,392,230);g.addColorStop(0,'rgba(255,225,150,.24)');g.addColorStop(1,'rgba(255,225,150,0)');ctx.fillStyle=g;ctx.fillRect(200,160,560,460);ctx.save();ctx.translate(x,k==='joni'?362:330);const s=k==='joni'?1.6:2.5;ctx.scale(s,s);const h={...p22Hero(k,'',0,0,dir),moving,walkPhase:t*9};
    if(k==='diana')p2DrawChar('diana',h,{h:80});else if(k==='serebrita')p2DrawChar('serebrita',h,{});else if(k==='nagrada')p2DrawChar('nagrada',h,{h:84});else if(k==='father')c5bDrawFather(0,0,dir,{moving,phase:t*9});else if(k==='stepfathers'){p2DrawChar('stepfather1',{...h,x:-24},{h:84});p2DrawChar('stepfather2',{...h,x:24},{h:84});}else p24DrawHero(h);ctx.restore();
-   ctx.globalAlpha=a;ctx.font='900 34px '+F;ctx.fillStyle='#ffd97a';ctx.fillText(name,W/2,112);ctx.font='700 19px '+F;ctx.fillStyle='#f2eefc';ctx.fillText(cap,W/2,150);ctx.globalAlpha=1;
+   ctx.globalAlpha=a;ctx.font='900 34px '+F;ctx.fillStyle='#ffd97a';ctx.fillText(name,W/2,112);ctx.font='700 19px '+F;ctx.fillStyle='#f2eefc';ctx.fillText(cap,W/2,150,W-60);ctx.globalAlpha=1;
   }else{const a=clamp((T-P25C_CAST.length*P25C_ONE)/.8,0,1);ctx.globalAlpha=a;ctx.font='900 46px '+F;ctx.fillStyle='#fff';ctx.fillText(p25.ending==='good'?'ПРОДОЛЖЕНИЕ СЛЕДУЕТ':'КОНЕЦ',W/2,H/2);ctx.font='700 18px '+F;ctx.fillStyle='#d9d2ee';ctx.fillText('Спасибо за игру',W/2,H/2+44);ctx.globalAlpha=1;}
  }
  ctx.font='900 11px '+F;ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillText(touchText('ПРОБЕЛ — ДАЛЬШЕ'),W/2,H-14);
