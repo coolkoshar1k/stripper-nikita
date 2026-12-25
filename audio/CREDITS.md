@@ -20,7 +20,7 @@
 | Файл | Где звучит | Трек | Автор | Источник |
 |---|---|---|---|---|
 | `birds_ambience.mp3` (уже был в игре) | поля и дача (гл. 3), дача (гл. 5), финальная глава | звуки природы вместо музыки: птицы | — | см. docs/CREDITS_AND_LICENSES.md |
-| `new_pool_music.mp3` | бассейн и раздевалка (гл. 4) | «Бутырка — Запахло весной» (Gachi Remix) | ремикс: datezrealboi (YouTube); оригинал — группа «Бутырка» | прислал автор игры. **Не свободная лицензия**: ремикс чужой песни, права у авторов. Для публичного репозитория лучше получить разрешение или заменить. Сгенерированный вариант можно вернуть: `node tools/make-pool-ambience.js` и путь `audio/new_pool_ambience.wav` в `src/assets.js` |
+| `new_pool_music.mp3` | бассейн и раздевалка (гл. 4), выступление на фестивале и таверна в Майами (часть 2) | «Бутырка — Запахло весной【RIGHT VERSION】♂ Gachi Remix» | ремикс: datezrealboi; оригинал — группа «Бутырка» | https://www.youtube.com/watch?v=2GG4nzQIH40 — без свободной лицензии, см. «Без лицензии» |
 | `new_fields_ambience.mp3` | поля и сад соседа (гл. 3) | звук поля | прислал автор игры; похоже на превью с freesound.org (звук №135472) — проверьте лицензию на https://freesound.org и укажите автора, если она этого требует | — |
 | `new_ch2_apartment.ogg` | квартира Сергея (гл. 4–5), подъезд в плохой концовке | A Place I Call Home (JRPG Pack 4 Calm) | Juhani Junkala (SubspaceAudio) | https://opengameart.org/content/jrpg-pack-4-calm |
 | `new_ch2_neighborhood.ogg` | улица у бассейна (гл. 4) | My Street | congusbongus | https://opengameart.org/content/my-street |
@@ -63,12 +63,14 @@
 
 Часть 2, день в махалле: `part2/own_yard_day.wav` — своя мелодия, из `tools/make-yard-music.js`.
 
-Часть 2, глава 5: `part2/time_paradox.m4a` — фанатский трек «Time Paradox» из видео, которое прислал автор игры. Автор трека и лицензия неизвестны: в репозиторий не попадает, для публикации заменить или получить разрешение.
+Часть 2, глава 5: `part2/time_paradox.m4a` — «TIME PARADOX (RARE EDITION)», автор версии Rare (2023), по треку Juora «Time Paradox» (Undertale AU). https://www.deezer.com/track/2367647495. Автор определён по длине и звучанию записи; без лицензии, см. ниже.
 
 Часть 2, глава 4: `part2/own_memory.wav`, `part2/own_forest.wav`, `p2_crack.wav`, `p2_rewind.wav`, `p2_giggle.wav`, `p2_ignite.wav` — свои, из `tools/make-ch4-sounds.js`.
 
-## Не для публикации
+## Без лицензии
+
+Права на эти три трека принадлежат их авторам, разрешения у нас нет: Time Paradox, Athazagoraphobia, «Запахло весной». Они выложены по решению автора игры, игра бесплатная. Если вы правообладатель и против, напишите в Issues репозитория, трек будет удалён.
 
 | Файл | Где звучит | Откуда |
 |---|---|---|
-| `part2/athazagoraphobia.mp3` | ночь в Майами (глава 3), по выбору — ночь в главе 1 части 2 | трек разработчика режима Roblox, взят автором без лицензии. Файл в `.gitignore`: перед публикацией игры нужно разрешение или замена |
+| `part2/athazagoraphobia.mp3` | ночь в Майами (глава 3), сцена с папой (глава 4), плохая концовка (глава 5), по выбору — ночь в главе 1 части 2 | «Find the Chomiks OST 062 — Athazagoraphobia», композитор Richy, канал burgchin: https://www.youtube.com/watch?v=VWa8PW7a9No |
