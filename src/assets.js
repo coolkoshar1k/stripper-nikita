@@ -164,6 +164,8 @@ window.MUSIC_ASSETS = {
   // Part 2 chapter 4: own placeholder tracks (tools/make-ch4-sounds.js); replace the files or change the paths.
   // Part 2, day in the mahalla and at Nikita's house (own, tools/make-yard-music.js); replace the file or change the path.
   "p2_yard_day": "audio/part2/own_yard_day.wav",
+  "p2_miami_beach": "audio/part2/own_miami_beach.wav",
+  "p2_miami_neon": "audio/part2/own_miami_neon.wav",
   // Part 2 chapter 5, both battles: the fan track «Time Paradox» from the author's video. Local only: no licence is known.
   "p25_paradox": "audio/part2/time_paradox.m4a",
   "p2_ch4_memory": "audio/part2/own_memory.wav",

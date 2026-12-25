@@ -17,7 +17,7 @@ function report(name, ok, detail = '', note = false) {
   const li = document.createElement('li'); li.className = ok ? (note ? 'note' : 'ok') : 'bad';
   li.textContent = (ok ? '✓ ' : '✗ ') + name + (detail ? ' — ' + detail : ''); list.appendChild(li);
 }
-const KEEP = ['pgsn-endings-v1', 'pgsn-story-v1', 'pgsn-player-id', 'pgsn-save-v1', 'pgsn-part1-done', 'pgsn-last-part', 'pgsn-p2-save-auto', 'pgsn-p2-save-1', 'pgsn-p2-save-2', 'pgsn-p2-save-3', 'pgsn-acc-v1', 'pgsn-p2-endings', 'pgsn-p2-trust'];
+const KEEP = ['pgsn-endings-v1', 'pgsn-story-v1', 'pgsn-player-id', 'pgsn-save-v1', 'pgsn-part1-done', 'pgsn-last-part', 'pgsn-p2-save-auto', 'pgsn-p2-save-1', 'pgsn-p2-save-2', 'pgsn-p2-save-3', 'pgsn-acc-v1', 'pgsn-p2-endings', 'pgsn-p2-trust', 'p2-miami-music'];
 const saved = Object.fromEntries(KEEP.map(k => [k, localStorage.getItem(k)]));
 
 localStorage.removeItem('pgsn-acc-v1'); // the tests play under their own name, see test()

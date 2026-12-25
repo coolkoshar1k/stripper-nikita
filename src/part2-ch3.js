@@ -439,7 +439,12 @@ function p23Map(){
  const dots=[{x:a.x,y:a.y,c:'#ff8a3d',r:4}];if(tg)dots.push({x:tg.x,y:tg.y,c:'#ffd23f',r:5});
  return {size:270,x0:0,y0:0,w:P23_W,h:P23_H,rects,lines:[],polys:[],dots};
 }
-function p23Music(){if(!p23)return 'p2_night_calm';if(p23.cut&&p23.cut.type==='gaze')return 'p2_night_tension';if(p23.stage==='night')return 'p2_athazagoraphobia';if(p23.stage==='dream')return p23dMusic();if(p23.stage==='sf')return p23.sf&&p23.sf.on?'p2_night_tension':'p2_night_calm';if(p23.stage==='inn')return p23.scene==='inn'?'p2_night_calm':'music_lake';return 'music_lake';}
+// day music of Miami: chosen in the sound panel, both melodies are our own (tools/make-miami-music.js)
+function p23DayPick(){try{return localStorage.getItem('p2-miami-music')||'neon';}catch(e){return 'neon';}}
+function p23DayMusic(){return {beach:'p2_miami_beach',neon:'p2_miami_neon',old:'music_lake'}[p23DayPick()]||'p2_miami_neon';}
+(()=>{const s=document.getElementById('p2-miami-music');if(!s)return;s.value=p23DayPick();
+ s.addEventListener('change',()=>{try{localStorage.setItem('p2-miami-music',s.value);}catch(e){}if(typeof syncSoundForScene==='function')syncSoundForScene();});})();
+function p23Music(){if(!p23)return 'p2_night_calm';if(p23.cut&&p23.cut.type==='gaze')return 'p2_night_tension';if(p23.stage==='night')return 'p2_athazagoraphobia';if(p23.stage==='dream')return p23dMusic();if(p23.stage==='sf')return p23.sf&&p23.sf.on?'p2_night_tension':'p2_night_calm';if(p23.stage==='inn')return p23.scene==='inn'?'p2_night_calm':p23DayMusic();return p23DayMusic();}
 function p23GodNext(){
  if(p23.cut){p23.cut.t+=20;return;}
  if(p23.stage==='dream'){p23dGodNext();return;}
