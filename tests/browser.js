@@ -476,6 +476,11 @@ await test('part 1 save: chapter checkpoints, continue, load after a survival ga
   d.getElementById('survival-load').click(); A.tick(3);
   return (G('chapter2Active&&!c2SurvivalEnded&&c2Hunger>=60')) || 'loading after game over failed';
 });
+await test('part 2 menu: the background follows the newest save, the game starts after it', async () => {
+  G('p2OpenMenu()'); for (const id of Object.keys(G('P2M_DRAW'))) G(`p2m.id='${id}';p2m.st=null;p2m.checked=1e9;p2DrawMenuBg(.02);p2DrawMenuBg(.02)`); const bad = JSON.stringify(G('p2m.bad')); if (bad !== '{}') return bad;
+  for (const [c, st, want] of [['ch1', 'bench', 'night'], ['ch2', 'fest', 'fest'], ['ch3', 'town', 'miami'], ['ch3', 'night', 'miamiNight'], ['ch4', 'dream', 'forest'], ['ch5', 'b2', 'void'], ['ch5', 'good', 'sunny']]) if (G(`p2mScene({chapter:'${c}',data:{stage:'${st}'}})`) !== want) return c + ' ' + st + ' shows ' + G(`p2mScene({chapter:'${c}',data:{stage:'${st}'}})`);
+  if (G('p2mScene(null)') !== 'night') return 'no save'; for (const c of ['ch2', 'ch3', 'ch4', 'ch5']) { A.p2(c); A.tick(5); if (G('p2' + c.slice(2) + '.menu')) return c + ' starts from the picture of the menu'; } G('p2m.checked=-9;p2OpenMenu()'); frame.contentDocument.getElementById('p2-back').click(); return true;
+});
 await test('phone: the run button, the arrows of the rhythm game, system lines take the whole window', async () => {
   const d = frame.contentDocument, tap = (k, t) => d.querySelector('#touch-ui [data-key="' + k + '"]').dispatchEvent(new w.PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 5 }));
   A.p2('ch2', 'rhythm'); tap('shift', 'pointerdown'); const run = G('keys.shift'); tap('shift', 'pointerup'); if (run || G('keys.shift')) return 'the rhythm game must take every key';

@@ -113,6 +113,7 @@ function p2UpdateMenu(){
  const latest=p2LatestSave(),c=$('p2-continue'),l=$('p2-load-menu');
  if(c){c.style.display=latest?'':'none';if(latest)c.innerHTML='⟲ ПРОДОЛЖИТЬ<small>'+p2SaveInfo(latest)+'</small>';}
  if(l)l.style.display=latest?'':'none';
+ const sub=document.querySelector('#part2-title .sub'),ch=latest&&P2_CHAPTERS[latest.chapter];if(sub){if(!sub.dataset.first)sub.dataset.first=sub.textContent;sub.textContent=ch&&latest.chapter!=='ch1'?ch.title:sub.dataset.first;} // the first chapter keeps the author's words
 }
 function p2SetHudButtons(on){
  for(const id of ['p2-menu-btn','p2-map-btn','p2-switch-btn'])if($(id))$(id).style.display=on?'':'none';
@@ -286,6 +287,7 @@ function p2DrawMenuBg(dt){
  if(typeof p21DrawYard!=='function'){drawWorld();p2DrawNight(.55,[],[]);return;}
  if(!p2)p2={chapter:'ch1',route:'good',stamina:100,playtime:0,map:false,fade:null,night:.5,character:'nikita'};
  if(!p21||p21.menu===undefined&&!part2Active)p21={menu:true,stage:'yard',scene:'yard',step:'menu',cam:{x:0,y:0},npc:{},sfs:[],hidden:null,shake:0,weeds:[],plants:[],bus:null,fading:true,t:0,timers:[],chair:'table'};
+ if(typeof p2mDraw==='function'&&p2mDraw(dt))return; // the picture of the newest save, src/part2-menu.js
  const keepNight=p2.night;p2.night=.58;
  p21.cam.x=clamp(1500+Math.sin(t*.035)*900,P21_YARD.x0+W/2,P21_YARD.x1-W/2);p21.cam.y=clamp(-500+Math.cos(t*.028)*1100,P21_YARD.y0+H/2,P21_YARD.y1-H/2);
  ctx.imageSmoothingEnabled=false;p21DrawYard();p2.night=keepNight;
